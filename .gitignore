@@ -1,0 +1,12 @@
+# files
+*.pyc
+__pycache__/
+*.log
+*.tmp
+*.bak
+*.bak_*
+.DS_Store
+Thumbs.db
+# editor / local
+.vscode/
+.idea/
