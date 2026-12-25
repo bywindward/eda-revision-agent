@@ -1,0 +1,358 @@
+{
+  "kicad_reference": "STATE_V6.15_final.kicad_pcb (13P version)",
+  "eda_netlist_source": "work_add_bt_result.json (schematic netlist after BT1/BT2 pads added)",
+  "kicad_nets": 83,
+  "eda_nets": 83,
+  "mismatches_excluding_intentional": 0,
+  "mismatch_details": [],
+  "known_intentional_differences": [
+    "BT1 (new, 1 pin -> BAT+): V6.15 had two bare battery pads, not schematic components; EDA adds BT1/BT2 as 1-pin test-point symbols.",
+    "BT2 (new, 1 pin -> GND): second battery pad.",
+    "J5 pins 12/13 are tied to GND as dummy pads stacked on anchors 10/11 to keep the original TF-012 pad numbers; they are not in V6.15 J5 footprint.",
+    "J5 mechanical pins: V6.15 G1/G2/G3 correspond to EDA CD/10/11 (HYCW106-TF09-170B mapping).",
+    {
+      "ref": "J5",
+      "pins": [
+        "12",
+        "13"
+      ],
+      "eda_net": "GND",
+      "v6_15_net": null,
+      "reason": "dummy pads stacked on anchors 10/11; keep original TF-012 numbering"
+    }
+  ],
+  "per_net_pin_counts": {
+    "3V3": {
+      "kicad": 44,
+      "eda": 44
+    },
+    "3V3_GNSS": {
+      "kicad": 5,
+      "eda": 5
+    },
+    "4G_ANT": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_ANT_RF": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_BOOT": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_OE": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_PWRKEY": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_RESET": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_RXD_1V8": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_RX_MCU": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_TXD_1V8": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "4G_TX_ESP": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "BAT+": {
+      "kicad": 5,
+      "eda": 6
+    },
+    "CC1": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "CC2": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "CHG_PROG": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "CHRG": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "EN": {
+      "kicad": 4,
+      "eda": 4
+    },
+    "GND": {
+      "kicad": 129,
+      "eda": 132
+    },
+    "GNSS_1PPS": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "GNSS_ANT": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "GNSS_RF_IN": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "GNSS_RXD": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "GNSS_RX_MCU": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "GNSS_TXD": {
+      "kicad": 4,
+      "eda": 4
+    },
+    "GNSS_TXD_1V8": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "GNSS_TX_MCU": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "IMU_CAP": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "IMU_SCL": {
+      "kicad": 4,
+      "eda": 4
+    },
+    "IMU_SDA": {
+      "kicad": 4,
+      "eda": 4
+    },
+    "IO0": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "KEY1": {
+      "kicad": 5,
+      "eda": 5
+    },
+    "KEY2": {
+      "kicad": 5,
+      "eda": 5
+    },
+    "KEY3": {
+      "kicad": 5,
+      "eda": 5
+    },
+    "LCD_BK": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LCD_BK_SW": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LCD_BL_EN": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "LCD_CS": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "LCD_DC": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LCD_MOSI": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "LCD_RST": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LCD_SCLK": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "LED1_A": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LED1_CTL": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LED1_GATE": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "LED1_K": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LED2_A": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LED2_K": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LED3_A": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LED3_K": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LED4_A": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "LED4_K": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "MOD_LED_CTL": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "MOD_LED_G": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "NET_LED_B": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "NET_ST": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "PPS_LED_B": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "PWR_EN": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "Q1_G": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "SD_CS": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "SD_MISO": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "SIM_CLK": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "SIM_DATA": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "SIM_RST": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "SIM_VCC": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "SW_L1": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "SW_L2": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "UART0_RX": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "UART0_TX": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "USB_DM": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "USB_DP": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "USB_MOD_DM": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "USB_MOD_DP": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "USB_MOD_VBUS": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "VBAT_SENSE": {
+      "kicad": 4,
+      "eda": 4
+    },
+    "VBCKP": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "VBKP_CHG": {
+      "kicad": 2,
+      "eda": 2
+    },
+    "VBUS": {
+      "kicad": 4,
+      "eda": 4
+    },
+    "VCCA_1V8": {
+      "kicad": 4,
+      "eda": 4
+    },
+    "VCC_RF": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "VOUT_FB": {
+      "kicad": 3,
+      "eda": 3
+    },
+    "VSYS": {
+      "kicad": 18,
+      "eda": 18
+    },
+    "VUSB": {
+      "kicad": 6,
+      "eda": 6
+    }
+  }
+}

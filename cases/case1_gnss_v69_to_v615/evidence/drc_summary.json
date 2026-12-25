@@ -1,0 +1,11 @@
+{
+  "rule": "自定义配置1",
+  "components": 128,
+  "pads": 529,
+  "tracks": 951,
+  "vias": 154,
+  "pours": 4,
+  "drc_total": 0,
+  "drc_by": {},
+  "note": "Reopened in headless lceda-pro 4.1.128; counts from pcb_Primitive*.getAll(), DRC from pcb_Drc.checkDetailed()"
+}

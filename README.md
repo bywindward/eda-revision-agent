@@ -6,7 +6,7 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 **参赛话题：#嘉立创EDA AI生态热身赛**
 
 > 作者：**by Windward**（by 风而上）
-> 状态：**开发中**（立项 / 仓库初始化阶段）
+> 状态：**真实案例已跑通（Case 1 · DRC 0）**；通用 CLI / Skill 封装进行中
 
 ---
 
@@ -22,9 +22,34 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 
 这一整套很费时间，而且最容易漏改——少连一根线、焊盘脚号对不上、旧网络残留，都要到打板回来才发现。
 
-**EDA Revision Agent** 目标是让 AI Agent（基于 [easyeda-cli](https://github.com/easyeda/easyeda-cli-skill) 技能）在 `.eprj3` 工程上自动完成这套增量改版流程，并留下可复核的证据（改版差异清单、网表逐脚比对、DRC 结果）。
+**EDA Revision Agent** 的目标是让 AI Agent（基于 [easyeda-cli](https://github.com/easyeda/easyeda-cli-skill) 技能）在 `.eprj3` 工程上完成增量改版，并留下可复核的证据（改版差异清单、网表逐脚比对、DRC 结果）。
 
-## 2. 工作流（目标形态）
+## 2. 已验证的真实成果（Case 1）
+
+> 2026-12-25 · 嘉立创EDA专业版 4.1.128（`lceda-pro` CLI，headless）
+
+一块真实 6 层 GNSS 追踪板（ESP32-S3-WROOM-1U + ML307C 4G + GNSS + LSM6DSV16X + MMC5983MA + 13P 裸屏）：
+在**原生**嘉立创EDA工程 `GNSS_Board_V69` 内，回填到 V6.15（13P 原屏）版本并清零 DRC。
+
+| 项目 | 结果 |
+|---|---|
+| 器件 / 焊盘 | 128 件 / 529 焊盘 |
+| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔（148 + 6 颗 GND 缝合孔）/ 4 块 |
+| 网表 | 83 网，与 V6.15 逐脚一致（仅 3 项已知有意差异） |
+| DRC（重开复验） | **total 0**：间距 0 / 未连接 0 / 网表错误 0（规则 0.1 mm） |
+| 成品工程 | [`cases/case1_gnss_v69_to_v615/project/gnss_board_v69.eprj3`](cases/case1_gnss_v69_to_v615/project/gnss_board_v69.eprj3) |
+| 案例说明与证据 | [`cases/case1_gnss_v69_to_v615/README.md`](cases/case1_gnss_v69_to_v615/README.md) |
+
+**本次实测的关键技术点：**
+
+- 原理图批量换器件（35 颗 0603 电阻→0402、Q1→AO3401A、SW1/SW2-4、L2、10 颗测试点、BT 电池焊盘）；
+- PCB 坐标/朝向校准 + 走线/过孔/铺铜整体移植；
+- 发现并绕过无头会话限制：`pcb_PrimitivePad.modify/delete` 对器件焊盘不落盘 → 改为**改写项目库封装源**（`lib_Footprint.openInEditor → getDocumentSource → 修改 PAD 记录 → updateDocumentSource`），并按 KiCad 几何补齐圆角比例；
+- J5 封装按 HYCW106-TF09-170B 落位；为 6 个孤立 GND 焊盘补缝合过孔。
+
+完整工程、脚本、原始返回都在 `cases/case1_gnss_v69_to_v615/`。
+
+## 3. 工作流（目标形态）
 
 ```
 旧工程 .eprj3 + 改版需求
@@ -48,50 +73,73 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 改版记录 + 可打样工程 / Gerber
 ```
 
-## 3. 仓库结构
+> 当前状态：Case 1 已按上述 5 步完整走通一次（人工/Agent 驱动脚本）；第 [1] 步的一键化解析、ECO 自动生成与 Skill 封装仍在补齐。
+
+## 4. 仓库结构
 
 ```
 eda-revision-agent/
-├── README.md                 # 本文件
-├── LICENSE                   # MIT
+├── README.md
+├── LICENSE
 ├── docs/
-│   └── target-acceptance.md  # 目标验收表（对照立项目标逐条验收）
-├── cases/                    # ≥3 个可运行测试案例（开发中）
-├── tools/                    # CLI 封装 / 脚本 / Skill（开发中）
-└── .gitignore
+│   ├── target-acceptance.md      # 目标验收表（逐条状态 + 证据）
+│   ├── model-compatibility.md    # 模型兼容性实测记录
+│   └── submission.md             # 报名/作品信息填写稿 + 视频脚本
+├── cases/
+│   ├── README.md
+│   └── case1_gnss_v69_to_v615/   # ✅ 实测案例（成品工程 + 证据 + 脚本）
+└── tools/
+    ├── README.md
+    └── run_work.py               # 无头执行 JS 的封装
 ```
 
-## 4. 安装
-
-> 开发中，安装步骤完成首版后补充。
+## 5. 安装与运行
 
 前置条件：
 
-- 嘉立创EDA专业版（`lceda-pro`）4.1.70+（推荐 4.1.118+，本机验证版本 4.1.128），CLI 随桌面客户端自带
-- Python 3（脚本）
-- 一个可用的 AI Agent 宿主（任选，支持 Skill/Workflow 的平台均可）
+- 嘉立创EDA专业版（`lceda-pro`）4.1.128（本次验证版本；CLI 随桌面客户端自带）
+- Python 3
+- AI Agent 宿主（本次实测为 WorkBuddy）
 
-## 5. 运行命令
+重跑 Case 1 最终校验（不改工程）：
 
-> 开发中，首版完成后在此补充每个测试案例的运行命令与预期结果。
+```bash
+# 先把 tools/run_work.py 顶部 EXE 改为你的 lceda-pro.exe 路径
+python tools/run_work.py \
+  cases/case1_gnss_v69_to_v615/project \
+  cases/case1_gnss_v69_to_v615/scripts/work_final_verify.js \
+  verify_result.json
+```
 
-## 6. 测试案例（计划 3 个）
+预期：`drc.total = 0`，`comps=128, pads=529, lines=951, vias=154, pours=4`。
+也可以直接双击 `project/gnss_board_v69.eprj3` 用嘉立创EDA专业版打开查看。
+
+> `scripts/` 其余脚本是本次修改过程脚本（部分固定了路径/依赖现场），复跑前先备份 `project/`，或直接使用成品工程。
+
+## 6. 测试案例
 
 | 编号 | 案例 | 验证点 | 状态 |
 |---|---|---|---|
-| Case 1 | 原理图删/换器件 + 改网络（如屏幕换型） | 原理图网表与目标网表逐脚一致；无残留旧网络 | 规划中 |
-| Case 2 | PCB 器件挪位/旋转/翻面 + 走线同步 | 器件坐标/旋转/层正确；走线端点跟随；无悬空线 | 规划中 |
-| Case 3 | 网表逐脚比对 + DRC 自动复验报告 | 网表差异为 0；DRC 违规/未连接数达标；输出可读报告 | 规划中 |
+| Case 1 | 原生 V69 → V6.15(13P)：换器件 + 布局/走线回填 + 网表/DRC | 网表 83 网一致、DRC total 0 | ✅ 已实测（2026-12-25） |
+| Case 2 | （待补）独立的 PCB 挪位/旋转/换层/翻面 + 走线同步 | 坐标/旋转/层正确，走线跟随，无悬空 | ⬜ 规划中 |
+| Case 3 | （待补）一键网表比对 + DRC 报告 CLI | 差异 0，输出可读报告 | ⬜ 规划中 |
 
-验证对象：一块在研的 6 层 GNSS 追踪板（未公开、未打样，仍有少量改版在进行）。
+验证对象：在研 6 层 GNSS 追踪板（本仓库公开其设计快照；**尚未打样/上电实测**）。
+详见 [`cases/README.md`](cases/README.md)。
 
 ## 7. 目标验收表
 
-见 [`docs/target-acceptance.md`](docs/target-acceptance.md)。
+见 [`docs/target-acceptance.md`](docs/target-acceptance.md)（已按实际完成情况更新状态）。
 
 ## 8. 模型兼容性
 
-> 开发完成后补充：每家厂商的模型名称与版本、测试样例、预期结果、运行命令、实测记录。
+目前仅实测 1 家：
+
+| 厂商 | 模型 | 宿主 | 测试案例 | 结果 |
+|---|---|---|---|---|
+| DeepSeek | DeepSeek-V4.1-Flash | WorkBuddy Agent | Case 1（2026-12-25） | 完成整轮回填与复验，DRC total 0 |
+
+其它厂商/模型尚未实测，不列入已验证明细。记录见 [`docs/model-compatibility.md`](docs/model-compatibility.md)。
 
 ## 9. 许可
 
