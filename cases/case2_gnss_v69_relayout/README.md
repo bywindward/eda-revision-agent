@@ -123,3 +123,14 @@ python tools/run_work.py cases/case2_gnss_v69_relayout/project `
 - 走线为 Freerouting + 网格 A* 产出，A* 补线多为 0.25 mm 阶梯折线（DRC/电气合规，观感一般）；后续可做折线平滑。
 - 位号仅做角度对齐与防重叠微调，丝印未做全面美化。
 - 工作流程强依赖本机 `lceda-pro` 4.1.128 无头 JS API 与离线 Python 工具链；更高版本需重新验证。
+
+## 8. 更新（2026-12-27 03:00）· 设计审查后第一轮优化：电源走线原位加宽
+
+设计审查（对照手册/规范）后按优先级做的第一轮优化（**未加 ESD，按用户要求本板不做 ESD**）：
+
+- 电源网络（VSYS / BAT+ / 3V3 / VUSB / VBUS）共 264 段 10 mil 走线中，**209 段原位加宽**（保持端点与层不变，逐段 check_seg + 定位孔间距校核取最大可用宽度：32/28/24/20/16/12 mil；3V3 30 段、VSYS 31 段、BAT+ 12 段、VUSB 9 段、VBUS 6 段可到 32 mil；其余受邻居限制保持原宽）。
+  位置紧邻冲突的 1 对（3V3 竖段 vs VSYS 斜段，中心距 0.45 mm）回调为 12/14 mil，最终 **DRC total 0**（重开无头新会话复验 0）。
+- 终态：125 件 / 524 焊盘 / **1642 线** / 254 孔 / 4 铺铜 / 80 网；DRC total 0；Gerber 已重新导出（`evidence/t12_final_gerber.zip`）。
+- 证据：`evidence/edits/t12_edits_opt1.json`、`t12_edits_opt2.json`、`scripts/opt1_widen.py`、`evidence/drc_final.json`、`evidence/final_verify_raw.json`。
+
+**尚未做（审查清单里剩余项，下一轮）**：① 功率电感 L2 移到 U3 旁（现 11–13 mm）；② 把 C23/C9/C10/C11 挪到 U1 pin2 旁（现 14–20 mm）；③ C19/C20/C21 挪到 ML307C VBAT 脚旁（现 47–52 mm）；④ U12/U13 移出 TF 卡座背面投影区并把下方 3V3/LCD/SD 线挪开；⑤ ML307C RESET/BOOT 上拉电平核对（VSYS→可能应 VCCA_1V8）；⑥ GPIO3 下拉、LED 限流/背光电阻调整、LED4 供电（3V3 低于 WS2812B 常见下限）、D1→SS34 选型、U9 VCCA 本地去耦。
