@@ -1,0 +1,125 @@
+# Case 2 · GNSS 追踪板：原生 V69 工程横卧重排 + 布局/丝印/传感器修正（T12）并 DRC 清零
+
+> 实测日期：2026-12-27
+> 环境：嘉立创EDA专业版 4.1.128（`lceda-pro` CLI，headless 会话）+ 无头 JS API + 离线脚本（Python 计算几何 / 自写 A* / Freerouting 2.6.0）
+> 结果：**DRC total 0**（间距 0 / 未连接 0），重新打开工程复验一致；Protel2 网表 80 网逐脚 0 差异。
+
+## 1. 场景
+
+接 Case 1 的同一块 6 层 GNSS 追踪板（ESP32-S3-WROOM-1U + ML307C 4G + E108 GNSS + LSM6DSV16X + MMC5983MA + 13P 裸屏）。
+用户要求把**竖版**（36.1×80.3 mm）的券合规原生工程改成**横卧握持**版（长边水平，屏幕面=B 面朝上），并提出 6 条布局修正（T12）：
+
+1. 测试点 TP1~TP7 不要放在按键正下方，移到同面空旷处（优先 B 面）；
+2. LED1~LED4 放到板子边缘、仍与屏同面（LED4 = WS2812B-2020 智能 RGB）；
+3. 板长尽量缩：实际 OUTLINE 84.10 mm，先收回铺铜区 72.0 mm，再评估更短；
+4. 位号丝印方向对齐（原 39/125 个位号 ATTR 角度与器件角度不一致）；
+5. ESP32 U1 旋转反了 → angle 90→270，让无引脚的天线端朝板外（v=0）；
+6. 磁力计 U13 / 加速度计 U12 离 L2 功率电感、4G 模组太近（6.2 / 9.4 mm），移到安静区（目标 ≥20 mm），C37 10µF 紧随。
+
+## 2. 输入与输出
+
+| 项 | 改前（V69 原生 DRC0 基线） | 改后（本案例终态） |
+|---|---|---|
+| 尺寸（OUTLINE） | 36.1 × 80.3 mm（竖版） | **72.0 × 36.1 mm**（横版；OUTLINE 为多段线，旧的 84.1 mm 残留线已清） |
+| 器件 / 焊盘 | 128 件 / 529 焊盘 | **125 件 / 524 焊盘** |
+| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1638 段 / 254 孔 / 4 块** |
+| 网络 | 83 网 | **80 网**（Protel2 原理图↔PCB 逐脚 392 脚 0 差异） |
+| DRC（重开复验） | total 0 | **total 0**（间距 0 / 未连接 0，规则「自定义配置1」0.1 mm） |
+
+> 中途态（横卧重排完成、T12 之前）：125 件/524 焊盘/≈1203 线/233 孔/80 网，但 OUTLINE 实测 84.10×36.10 mm、DRC 3、39/125 位号角度不一致、U1 朝内、TP 在按键下、U12/U13 贴近 L2 —— 即本次 T12 要解决的全部问题。
+
+- 输出工程：[`project/gnss_board_v69.eprj3`](project/gnss_board_v69.eprj3)（约 9 MB，可直接用嘉立创EDA专业版打开）
+- 证据：[`evidence/drc_final.json`](evidence/drc_final.json)、[`evidence/netlist_compare.json`](evidence/netlist_compare.json)、[`evidence/render_exact_bottom.png`](evidence/render_exact_bottom.png)、[`evidence/t12_final_gerber.zip`](evidence/t12_final_gerber.zip) 等
+
+## 3. 做了什么
+
+### 3.1 原理换件（横卧重排阶段，80 网逐脚核对通过）
+
+删 LED4(旧)/Q8/R49/R50/R42，新增 **LED4 = WS2812B-2020-V6**（C52917434）、**J5 = SH-TF-01A**（C22383473，TF 座右缘插口朝内）、**L2 = XFL4020-222MEB**（C5361188）、**C39 100nF**；J7→J5 改名并补 J5 引线。LED4 为 WS2812B-2020 单线 RGB（3=LED4_K 数据、4=3V3、2=GND、1=DO）。
+
+### 3.2 T12 布局改造（`scripts/t12_gen_apply.py` → `t12_apply.js` → `t12_clean.js`）
+
+| 项 | 改动 |
+|---|---|
+| 板框 | OUTLINE 层改为多段线矩形 `["R",500,0,1421.26,2834.65]`＝72.0×36.10 mm；删除旧 84.1×36.1 的 4 条残线（EDA Line API 删不掉，关工程后按 epcb2 文本删除，备份见 `_lab/eda/BAK_..._before_outline_edit.epcb2`） |
+| U1 ESP32 | 原地转 180°：EDA angle 90 → **270**，无引脚天线端朝 v=0 板外 |
+| TP1~TP7 | B 面左下空旷区一行：(4.6/6.6/8.6/10.6/12.6/14.6/16.6, 30.6)，不在任何按键下方、全部同面 |
+| LED1~3 | B 面右缘竖排 (70.6, 16.2 / 19.1 / 22.0) |
+| LED4 + C39 | LED4 (70.2, 25.0)，C39 (67.1, 25.55) 紧随 |
+| U12 / U13 | B 面右下：U12 (57.0, 29.0)、U13 (64.0, 29.0)；C37 (59.9,27.6)、C35/C36 (59.9, 29.0/30.4) 紧随。距 L2 ≈52/59 mm、距 U8 ≈49/55 mm（原 6.2/9.4 mm） |
+| J3 SIM | (16.0, 30.0) → (16.0, 28.8)：原来 J3 的 2 脚焊盘伸出板外 0.93 mm（旧重排遗留 DRC 未报，但违反"板外禁焊盘"） |
+| 位号丝印 | 125/125 位号 ATTR.angle 与器件 EDA angle 对齐（36 个 180° 翻转 + 10 个位置微调防压焊盘/出界） |
+| 渲染脚本 | `render_exact.py` 同步升级：板框从 POLY 读、位号按 ATTR.angle 旋转绘制 |
+
+### 3.3 布线（Freerouting + 离线 A* 补线，`scripts/t12_router.py` / `t12_step1~3.py`）
+
+1. 旧线全清后导出 DSN（修补：删导出 keepout、via0 circle 12→24、加真实定位孔 keepout、声明 `(plane GND Inner1)/(plane 3V3 Inner4)`、空 `(wiring)`）→ Freerouting 2.6.0（Java 25，`-mp 12 -mt 2 --router.optimizer.enabled=false`，12 轮）→ 导入 SES（内嵌文本 `new File`）→ 过孔 0.6/0.3 → 4 铺铜重灌。
+2. 导入后 DRC 40 = **14 条间距 + 26 条 NC（13 网未布通）**。用离线 A*（6 层 0.25 mm 栅格，CLEAR=0.13，障碍=焊盘/走线/过孔/定位孔，另把 U3.15 EP 多边形 bbox 当障碍）分三步清零（每步应用→重灌→重开 DRC）：
+   - **Step1 清 14 条间距**：KEY2 竖段左移进 J1.13 焊盘(铜右缘 32.18)与定位孔(边缘 32.67)之间的 0.49 mm 夹缝（u=32.42，两侧间隙各 0.113 mm）；GND 两处桩线改走 J1.13/14(通孔)→A1B12 斜线；4G_BOOT 过孔 (13.90,9.56)→(13.70,9.70) 离 U3 EP；SW_L1 删掉穿过 U3 EP 的 2 段后 A* 从 U3.8 连回 L2.1；USB_MOD_VBUS / LCD_MOSI / SD_CS / CC2 全 A* 绕 SW1 双孔 / J5 孔。→ DRC 26（仅 NC）
+   - **Step2 补 12 个 NC 网**：3V3（LED4.4→C39.1→U13.2；另删 R16.1 上方绕的 V 形 3V3 两段、给 R16.2→C12.1 重新接法，让 LED2_A 的 R16.1 焊盘不再被封死）、VCC_RF、GNSS_ANT×2（12 mil 线宽）、GNSS_1PPS×2、SD_MISO、LED4_K、LED1~3 的 A/K 六条长线（约 45~49 mm 跨板）。
+   - **Step3 收尾**：删 step2 接错面的一条直线（C12.1 是 F 面焊盘）；A* 把 3V3 的 R16.2、R17.2 分别接回过孔 26aca9；补 GND 过孔 (70.65,25.75)（新 3V3 走线把 LED4.2/C39.2 靠 B 面 GND 铺铜的连接切断了，加过孔落到主地平面后恢复；在复制工程上先做过验证）。
+   - **结果：DRC total 0；重开新会话复验仍 0。**
+
+### 3.4 关键坑（都是这次真踩到的）
+
+- **板外焊盘**：J3 2 脚伸出板外 0.93 mm（旧 DRC 不报）→ 挪 J3 v 30→28.8。
+- **EDA Line API 删不掉 OUTLINE 层的旧线**：只能关工程后改 epcb2 文本（改前先备份 + 重新打开验证）。
+- **POLYGON 焊盘 DRC 按 bbox 判**：U3.15 EP 是梳齿多边形，但 DRC 间距把它当整个 bbox(13.21..14.79, 4.80..9.20) → 4G_BOOT 过孔/走线会撞；离线布线和修线必须用 bbox 当障碍。
+- **通孔焊盘跨层**：J1 只有 13~16 是槽孔通孔（OVAL 1.0×2.1 mm，SLOT 0.6×1.8/1.2 mm），其余是 F 面贴片；离线障碍模型必须只把 13~16 当通孔，否则会把 KEY2 可走区算错。定位孔（NPTH 0.7 mm，FILL 圆）r=0.35；SW1 两孔 r=0.45；J5 两孔 r=0.5。
+- **A* 的"口袋"陷阱**：R16.1 焊盘被 3V3 走线(22.39,22)→(23.44,20.95)→(24.49,22) 围死在 1 mm² 口袋 → LED2_A 无路可走；删 V 后还要保证 R16.2 / R17.2 岛仍有平面连接（接回过孔 26aca9）。
+- **平面铺铜被新走线切断**：新 B 面走线把 LED4.2/C39.2 靠 B 面 GND 铺铜的连接切断 → 补 GND 过孔落主平面；判断"某过孔是否落在主铺铜岛"可以先栅格化 POURED 多边形做连通域（见 `AI协作台/08` §11.2）。
+- **焊盘面别搞错**：C12.1 是 F 面焊盘，B 面画线到同坐标不连通（step2 踩过，step3 改正）。
+
+## 4. 可复核结果
+
+```json
+// evidence/drc_final.json
+{
+  "rule": "自定义配置1",
+  "components": 125, "pads": 524, "tracks": 1638, "vias": 254, "pours": 4,
+  "drc_total": 0, "drc_by": {}
+}
+```
+
+- 网表：`evidence/netlist_compare.json` → `pcb_nets=80, sch_nets=80, pcb_comps=125, sch_comps=125, total_pins_pcb=392, total_pins_sch=392, same=true, net_pin_diffs=0`。
+- 渲染：`evidence/render_exact_bottom.png`（B 面：屏 U11、三键、右缘 LED1-4、左下 TP1-7、右下 U12/U13/C37）、`evidence/render_exact_top.png`（F 面：4G 左 / ESP32 中 / GNSS 右）。
+- Gerber：`evidence/t12_final_gerber.zip`（EDA `pcb_ManufactureData.getGerberFile()` 导出：6 层铜 + 丝印/阻焊/钢网/板框 + PTH/NPTH/过孔钻孔 + FlyingProbe）。
+- 编辑明细：`evidence/edits/t12_edits_step1~3.json`（每步删/加线、加孔清单，坐标为横卧 u,v/mm）。
+
+## 5. 复现方式
+
+```powershell
+# 重跑最终校验（不改工程；先改 tools/run_work.py 顶部 EXE 路径）
+python tools/run_work.py cases/case2_gnss_v69_relayout/project `
+  cases/case2_gnss_v69_relayout/scripts/work_final_verify.js out_verify.json
+# 预期：drc.total = 0，comps=125, pads=524, lines=1638, vias=254, pours=4
+```
+
+| scripts 文件 | 作用 |
+|---|---|
+| `relayout_place.py` | 横卧 125 件坐标表 PLACE 与越界/重叠检查 |
+| `t12_gen_apply.py` + `t12_apply.js` + `t12_clean.js` | T12 布局：旋转/移动 20 件、板框改多段线、清理 LCEDA 随移动拖出的残线 |
+| `t12_place_check.py` | T12 新坐标离线碰撞检查 |
+| `t12_patch_dsn.py` | DSN 修补（keepout/plane/via0/空 wiring） |
+| `gen_import_ses_t12.py` + `work_import_ses_t12.js` | 清线/孔/铺铜 → 内嵌 SES 导入 → 过孔改 0.6/0.3 → 建 4 铺铜重灌 |
+| `t12_router.py` + `t12_step1.py` / `t12_step2.py` / `t12_step3.py` | 离线 A* 补线 / 间距修复（含 THT 焊盘、EP bbox、定位孔等障碍模型） |
+| `t12_gen_edits_js.py` | 把 edits json 生成"删/加线/加孔→重灌→保存→DRC"的无头 JS |
+| `t12_diag.js` / `work_final_verify.js` | 只读 DRC 明细 / 最终重开复验 |
+| `t12_netlist_dump.js` + `t12_netlist_cmp.py` | 导出 Protel2 网表并逐网逐脚比对 |
+| `t12_export_gerber_final.js` | 无头导出 Gerber |
+| `render_exact.py` | 只读解析 `pcb1.epcb2` 的精确渲染（含真实 POURED、位号角度） |
+| `work_apply_final_edits.js` / `planner.py` / `astar_eda.py` / `make_final_v3.py` / `build_final_edits.py` / `route_all_nc.py` | 横卧重排前期批量补线用的旧 A* 工具链（保留作参照） |
+
+> 说明：脚本是本次真实会话脚本，部分含固定路径/依赖前序状态（如 `t12_step1.py` 读 `t12_copper_import.json` 这类由 `work_dump_copper.js` 导出的中间态），用于复核过程，不等同于"一键 CLI"。
+
+## 6. 下单/装配注意
+
+- LED4 买 **WS2812B-2020-V6**（C52917434，2020 4 脚）；L2 买 **XFL4020-222MEB**（C5361188，2.2µH ≥2A；PCB 封装名显示 XAL4030-332MEC，**下单前核对实物尺寸/料号**）；J5 买 **SH-TF-01A**（C22383473）。
+- 本板只完成 EDA 内设计与 DRC 验证，**尚未打样/上电实测**。
+- 固件约束不变：LED4_K(IO41) 与 4G_PWRKEY(IO6) 仅开漏；IO35~37 悬空；TF/屏共用 SCLK/MOSI 各自 CS。
+
+## 7. 已知限制
+
+- 走线为 Freerouting + 网格 A* 产出，A* 补线多为 0.25 mm 阶梯折线（DRC/电气合规，观感一般）；后续可做折线平滑。
+- 位号仅做角度对齐与防重叠微调，丝印未做全面美化。
+- 工作流程强依赖本机 `lceda-pro` 4.1.128 无头 JS API 与离线 Python 工具链；更高版本需重新验证。

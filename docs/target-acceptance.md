@@ -1,7 +1,7 @@
 # 目标验收表
 
 > 对照报名立项时的「项目目标简述」逐条验收。每条给出可复核的证据（文件/命令/原始返回）。
-> 状态：⬜ 未开始 / 🟡 进行中 / ✅ 通过　（更新于 2026-12-25）
+> 状态：⬜ 未开始 / 🟡 进行中 / ✅ 通过　（更新于 2026-12-27）
 
 ## 一、场景与痛点对应的验收项
 
@@ -16,26 +16,26 @@
 |---|---|---|---|---|
 | B1 | 原理图支持删除器件、新增器件（从立创库搜索选型） | Case 1 运行前后网表对比 | `cases/case1_gnss_v69_to_v615/evidence/bom_changes.md`、`netlist_compare.json` | ✅ |
 | B2 | 原理图支持改网络（导线 net 属性）且无旧网络残留 | Case 1 网表逐脚比对 | `netlist_compare.json`（83 网，0 处意外差异） | ✅ |
-| B3 | PCB 支持器件删/增/挪位/旋转/换层 | Case 1 坐标与层核对 | 128 件摆放与朝向校准记录，见 Case 1 README；成品工程 `project/` | ✅ |
-| B4 | PCB 走线/过孔/铺铜同步更新，重灌铺铜完成 | Case 1 DRC 与铺铜统计 | `drc_summary.json`（951 线 / 154 孔 / 4 铺铜 / DRC 0） | ✅ |
-| B5 | 输出改版记录（改了什么、依据、验证结果） | 查看生成的报告文件 | `cases/case1_gnss_v69_to_v615/README.md` + `evidence/` | ✅ |
+| B3 | PCB 支持器件删/增/挪位/旋转/换层 | Case 1 坐标与层核对；Case 2 横卧重排 + T12（U1 转 180°、TP/LED/U12/U13 挪位、板框 84.1→72.0） | Case 1 README；`cases/case2_gnss_v69_relayout/README.md` + `evidence/edits/`；成品工程 `project/` | ✅ |
+| B4 | PCB 走线/过孔/铺铜同步更新，重灌铺铜完成 | Case 1 DRC 与铺铜统计；Case 2 Freerouting+A* 重布后 DRC 与铺铜统计 | `case1 .../drc_summary.json`（951 线 / 154 孔 / DRC 0）；`case2 .../evidence/drc_final.json`（1638 线 / 254 孔 / 4 铺铜 / DRC 0） | ✅ |
+| B5 | 输出改版记录（改了什么、依据、验证结果） | 查看生成的报告文件 | `cases/case1_gnss_v69_to_v615/README.md`、`cases/case2_gnss_v69_relayout/README.md` + 各自 `evidence/` | ✅ |
 
 ## 三、EDA 接入验收项
 
 | # | 验收项 | 验收方法 | 证据 | 状态 |
 |---|---|---|---|---|
 | C1 | 实质调用 `lceda-pro` CLI 读写 `.eprj3`（非预设假结果） | 运行日志 / 会话记录 | `tools/run_work.py` + 各阶段 result JSON（如 `final_verify_raw.json`、`sync_bt_result_raw.json`）；版本 4.1.128 | ✅ |
-| C2 | 使用 `sch_Primitive*` / `pcb_Primitive*` / `rebuildAllCopperRegions` / `pcb_Drc` 等 API | 代码与运行日志 | `cases/case1_gnss_v69_to_v615/scripts/*.js` | ✅ |
+| C2 | 使用 `sch_Primitive*` / `pcb_Primitive*` / `rebuildAllCopperRegions` / `pcb_Drc` 等 API | 代码与运行日志 | `cases/case1_gnss_v69_to_v615/scripts/*.js`、`cases/case2_gnss_v69_relayout/scripts/*.js`（含 `t12_apply.js`、`t12_diag.js`、`work_final_verify.js`、`t12_export_gerber_final.js` 等） | ✅ |
 
 ## 四、交付与验证验收项
 
 | # | 验收项 | 验收方法 | 证据 | 状态 |
 |---|---|---|---|---|
 | D1 | 交付 Agent Skill / Workflow 可运行形态 | 按 README 安装运行 | `tools/run_work.py` + Case 1 脚本可跑；通用 Skill 封装未完成 | 🟡 |
-| D2 | 至少 3 个可运行测试案例 | 逐个跑通 | 1/3：Case 1 已实测；Case 2/3 待补 | 🟡 |
-| D3 | 真实 6 层 GNSS 板改版案例通过：网表逐脚一致、DRC 无电气违规 | Case 运行记录 | `drc_summary.json`：total 0；`netlist_compare.json`：0 意外差异 | ✅ |
+| D2 | 至少 3 个可运行测试案例 | 逐个跑通 | 2/3：Case 1（回填+换件）、Case 2（横卧重排+T12 布局改造）已实测；Case 3（一键网表比对 CLI）待补 | 🟡 |
+| D3 | 真实 6 层 GNSS 板改版案例通过：网表逐脚一致、DRC 无电气违规 | Case 运行记录 | Case 1 `drc_summary.json` total 0 / `netlist_compare.json` 0 意外差异；Case 2 `evidence/drc_final.json` total 0、`evidence/netlist_compare.json` 80 网 392 脚 0 差异 | ✅ |
 | D4 | 演示视频（场景/操作/结果/异常处理/完成情况） | 视频链接 | 尚未录制；脚本/发布文案见 `docs/submission.md` | ⬜ |
 | D5 | 模型兼容性验证记录（至少 1 家，模型名+版本+样例+预期+命令） | 文档 | `docs/model-compatibility.md`（DeepSeek-V4.1-Flash，1 家） | ✅ |
 | D6 | README 与视频均保留话题 `#嘉立创EDA AI生态热身赛` | 人工检查 | README 已含；视频发布信息待补 | 🟡 |
 
-> 说明：D1/D2 未完成的部分（通用 CLI/Skill、Case 2/3）与 D4 视频会在后续提交前继续补齐；已完成的 Case 1 证据为真实运行产物，未打样/未上电实测。
+> 说明：D1/D2 未完成的部分（通用 CLI/Skill、Case 3）与 D4 视频会在后续提交前继续补齐；已完成的 Case 1 / Case 2 证据为真实运行产物，未打样/未上电实测。

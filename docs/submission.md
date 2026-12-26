@@ -8,7 +8,7 @@
 |---|---|
 | 赛道 | AI Agent 赛道 |
 | 项目名称 | GNSS追踪板EDA改版Agent（嘉立创EDA） |
-| 作品材料 | 公开仓库（README + `docs/` + Case 1 成品工程/证据）；如必须传附件，可上传仓库 ZIP（GitHub → Code → Download ZIP）或本文件导出的 PDF |
+| 作品材料 | 公开仓库（README + `docs/` + Case 1 / Case 2 成品工程与证据）；如必须传附件，可上传仓库 ZIP（GitHub → Code → Download ZIP）或本文件导出的 PDF |
 | GitHub 公开仓库地址 | https://github.com/bywindward/eda-revision-agent |
 | 项目演示视频 | **待录制/待上传**（脚本与发布文案见下；上传后把链接填到这里） |
 | 已验证的全球模型厂商 | **1 家：DeepSeek（DeepSeek-V4.1-Flash）**；其它厂商未实测，不填。详见 `docs/model-compatibility.md` |
@@ -19,7 +19,7 @@
 【项目定位】
 针对硬件改版中“原理图换件—同步PCB—改走线—重跑DRC”流程高度依赖手工、容易漏改的问题，开发基于嘉立创EDA专业版 CLI/JS API 的改版 Agent（EDA Revision Agent），在原生 .eprj3 工程内完成增量改版并产出可复核证据。
 
-【已完成（截至2026-12-25）】
+【已完成（截至2026-12-27）】
 1. 打通无头闭环：lceda-pro open --headless → 会话内 JS 调用 sch_SourcePrimitiveComponent、sch_PrimitiveWire、pcb_PrimitiveComponent、pcb_PrimitiveLine/Via/Pour、rebuildAllCopperRegions、pcb_Drc 等 API → 保存并重开复验。
 2. 真实整板案例 Case 1：6 层 GNSS 追踪板（ESP32-S3 + ML307C 4G + GNSS + IMU + 13P 裸屏）在原生 V69 工程内回填到 V6.15（13P）版。
    - 原理图：35 颗 0603 电阻换为 0402 立创料号；Q1→AO3401A；SW1→卧贴 MSK-12C02；SW2–4→TS-1140SP 并补接线；L2→VLS6045EX-1R5N-H；10 颗测试点→PG-F13653-0103T；新增 BT1/BT2 电池焊盘。
@@ -27,9 +27,10 @@
    - 网表：83 个网络与 V6.15 基准逐脚一致，0 处意外差异（仅 BT1/BT2 新焊盘及 J5 12/13 假焊盘 3 项有意差异）。
 3. 关键技术突破：无头会话中 pcb_PrimitivePad.modify/delete 对器件焊盘不落盘；改为改写项目库封装源（lib_Footprint.openInEditor → getDocumentSource → 修改 PAD 记录的坐标/尺寸/角度/圆角 → updateDocumentSource），对齐 27 个封装并补齐圆角比例，消除封装几何差异造成的成批间距违规；J5 封装按 HYCW106-TF09-170B 落位；为 6 个孤立 GND 焊盘补缝合过孔。
 4. 交付物：成品原生 EDA 工程（可直接用嘉立创EDA专业版打开）、器件改动清单、Protel 网表与比对报告、DRC 原始验证结果、过程脚本，均放在公开仓库 cases/case1_gnss_v69_to_v615/ 下。
+5. 真实整板案例 Case 2（2026-12-27）：同一原生工程由竖版 36.1×80.3 改为横卧 72.0×36.1（125 件/524 焊盘/1638 线/254 孔/4 铺铜/80 网），并按用户 6 条要求做 T12 布局修正：U1 原地转 180° 使天线端朝外、TP1~7 移出按键下方到同面空旷区、LED1~4 靠右板边（LED4=WS2812B-2020）、U12/U13 移右下安静区（距 L2 由 6.2/9.4 mm→≈52/59 mm）、OUTLINE 84.1→72.0、125/125 位号角度与器件对齐；Freerouting + 自写离线 A* 分三步清掉 14 条间距 + 26 条未连接（13 个未布通网络）；重开复验 DRC total 0，Protel2 网表 80 网 392 脚逐脚 0 差异，并原生导出 Gerber。证据在 cases/case2_gnss_v69_relayout/ 下。
 
 【当前未完成/如实说明】
-- 3 个可运行测试案例目前完成 1 个（Case 1 真实整板）；Case 2、Case 3 及一键化 CLI/Agent Skill 封装待补。
+- 3 个可运行测试案例目前完成 2 个（Case 1 回填换件、Case 2 横卧重排+T12 布局改造）；Case 3（一键网表比对 + DRC 报告 CLI）及一键化 CLI/Agent Skill 封装待补。
 - 演示视频待录制；板子目前完成 EDA 设计与 DRC 验证，尚未打样/上电实测。
 - 模型实测仅 1 家：DeepSeek DeepSeek-V4.1-Flash（WorkBuddy Agent）；其它厂商未测，不虚报。
 

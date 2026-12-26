@@ -1,0 +1,11 @@
+{
+ "rule": "自定义配置1",
+ "components": 125,
+ "pads": 524,
+ "tracks": 1638,
+ "vias": 254,
+ "pours": 4,
+ "drc_total": 0,
+ "drc_by": {},
+ "note": "重开无头工程（全新会话）pcb_Drc.checkDetailed() 原始返回整理；raw 见 final_verify_raw.json"
+}
