@@ -134,3 +134,19 @@ python tools/run_work.py cases/case2_gnss_v69_relayout/project `
 - 证据：`evidence/edits/t12_edits_opt1.json`、`t12_edits_opt2.json`、`scripts/opt1_widen.py`、`evidence/drc_final.json`、`evidence/final_verify_raw.json`。
 
 **尚未做（审查清单里剩余项，下一轮）**：① 功率电感 L2 移到 U3 旁（现 11–13 mm）；② 把 C23/C9/C10/C11 挪到 U1 pin2 旁（现 14–20 mm）；③ C19/C20/C21 挪到 ML307C VBAT 脚旁（现 47–52 mm）；④ U12/U13 移出 TF 卡座背面投影区并把下方 3V3/LCD/SD 线挪开；⑤ ML307C RESET/BOOT 上拉电平核对（VSYS→可能应 VCCA_1V8）；⑥ GPIO3 下拉、LED 限流/背光电阻调整、LED4 供电（3V3 低于 WS2812B 常见下限）、D1→SS34 选型、U9 VCCA 本地去耦。
+
+## 9. 2026-12-27 第二轮优化（审计后 R2，DRC 0，commit 待推）
+
+在 03:00 第一轮（电源原位加宽 209 段）之后，按“元器件逐一核对（手册/规范）+ 摆放优化”的审计结论做的第二批改动（ESD 按要求不加）：
+
+| 项 | 之前 | 之后 | 证据 |
+|---|---|---|---|
+| C23/C10/C9/C11（U1 3V3 去耦） | 距 U1.pin2 14.2–19.7mm | **C23(22.6,3.5)、C10(23.0,4.4)、C9(27.9,6.0)、C11(29.2,6.0)** → 距 pin2 0.8–4.6mm；3V3 短走线 + GND 补孔 | `evidence/edits/optR2_edits_a.json` |
+| C19/C20/C21（ML307C VBAT 高频旁路） | 在 47–52mm 外（等于没接） | **C19(3.15,17.5)、C20(3.9,10.75)、C21(1.65,10.5)** → 距 U8.42/43 2.3–3.4mm，各自 A* 接回 U8.42/43（B 层） | `optR2_edits_b.json` |
+| L2 功率电感 | 距 U3 SW 脚 10.9–12.9mm，SW_L1 53.5mm/10mil | **L2→(13.6,2.8) 位于 U3 正下方**（两焊盘在 U3.6-9 下方 2.4mm 处）；SW_L1/SW_L2 重布：SW_L1 段 16–20mil、SW_L2 段 20mil（避开 U3.15 EP bbox 与 GNSS_TXD 过孔，间 0.375/0.395mm） | `optR2_edits_c/d.json` |
+| U12 LSM6DSV16X（IMU） | 在 TF 卡座背面 (57,29) | **→ (6.0,25.7) B 面左下空旷区**（不在任何器件背面；下方仅 1 条 EN 内层线；距 L2 新位 24mm）；C35(4.15,24.3)/C36(6.0,23.55) 随迁；3V3 扇出孔、GND 走铺铜 | `optR2_edits_e.json` |
+| U13 MMC5983MA（磁力计） | 在 TF 卡座背面 (64,29)，正下方 3V3/LCD_MOSI/SD_CS 多条 | **→ (61.8,13.5) B 面 GNSS 模块背面安静区**（正下方仅自身的 IMU_SCL 斜线与 GNSS_1PPS F 层线；距 VSYS 干 2.1mm、距 L2 47mm、距 4G 48mm）；C37(58.85,13.75,10µF)、C38(62.6,15.5,100nF) 随迁 | `optR2_edits_e.json` |
+| U12/U13 旧区清理 | 旧位置全部铜 + 原 I2C 走线 | 删旧铜 88 line + 18 via；IMU_SCL/IMU_SDA/IMU_CAP 全部重布（SCL 复刻原 via(28.6,18.8) 方案；SDA 经 R51.2↔U13.16↔U1.12↔U12.14；U1.17/U12.13 用短桩 escape）；J5.4(TF VDD)/C39.1 3V3 补孔接回 3V3 面 | `optR2_edits_e.json/e2/e3/e4.json` |
+
+终态：**125 件 / 524 焊盘 / 1700 线 / 261 孔 / 4 铺铜 / 80 网**；新会话 `work_final_verify.js` **DRC total 0**；Protel2 网表 80 网 392 脚 **0 差异**；Gerber 重导（373 KB）；渲染重出（`evidence/render_exact_*.png`）。
+审计中仍未做的项目（需改原理图/BOM 或加件，未动）：ML307C RESET/BOOT 上拉域核对（需官方硬件手册）、GPIO3 下拉、LED 限流/背光电阻值、LED4 供电改 VSYS、D1→SS34、U9 VCCA 本地 100nF、ESD（用户明确暂不要）。
