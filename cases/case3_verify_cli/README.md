@@ -6,7 +6,7 @@
 ## 1. 交付物
 
 - 工具：[`tools/verify_revision.py`](../../tools/verify_revision.py)（纯 Python 3.9+ 标准库，无第三方依赖）
-- 自测：[`run_case.py`](run_case.py)（自动跑 6 项检查）
+- 自测：[`run_case.py`](run_case.py)（自动跑 7 项检查，含 2 个注入缺陷负对照）
 - 输入：[`inputs/`](inputs/)
   - `case2_sch.protel.txt` / `case2_pcb.protel.txt`：Case 2 真实工程的原理图 / PCB Protel2 网表（由 `t12_netlist_dump.js` 在嘉立创EDA专业版 4.1.128 无头会话导出）
   - `case2_pcb_mutated_missing_J5-2.protel.txt`：**注入缺陷版**（从 SD_CS 网络删掉 J5-2 一行），用于验证 CLI 真能报错而不是永远 PASS
@@ -26,7 +26,7 @@ python tools/verify_revision.py drc-report \
   cases/case2_gnss_v69_relayout/evidence/drc_final.json \
   --json drc.json --md drc.md
 
-# 3) 一键自测（全部 6 项）
+# 3) 一键自测（全部 7 项，含 2 个负对照）
 python cases/case3_verify_cli/run_case.py
 ```
 
@@ -40,6 +40,7 @@ python cases/case3_verify_cli/run_case.py
 | T3.2 | `drc-report` Case 1 `final_verify_raw.json` | total 0，128/529/951/154/4 | 一致，exit 0 | ✅ |
 | T3.3 | `drc-report` Case 2 `drc_final.json` | total 0，125/524/1684/261/4 | 一致，exit 0 | ✅ |
 | T3.4 | `drc-report` Case 2 `final_verify_raw.json` | total 0，125/524/1684/261/4 | 一致，exit 0 | ✅ |
+| T4 | 负对照：`drc_mutated_one_violation.json`（注入 1 条间距违规） | `drc-report` 报 FAIL，total 1，exit 1 | `passed=false, total=1, by={"Safe Spacing / copperThickness1oz":1}`，exit 1 | ✅ |
 
 自测输出：
 ```
@@ -49,6 +50,7 @@ python cases/case3_verify_cli/run_case.py
 [PASS] T3.2 drc-report cases\case1_gnss_v69_to_v615\evidence\final_verify_raw.json -> PASS (comps=128 pads=529 lines=951 vias=154 total=0), exit=0
 [PASS] T3.3 drc-report cases\case2_gnss_v69_relayout\evidence\drc_final.json -> PASS (comps=125 pads=524 lines=1684 vias=261 total=0), exit=0
 [PASS] T3.4 drc-report cases\case2_gnss_v69_relayout\evidence\final_verify_raw.json -> PASS (comps=125 pads=524 lines=1684 vias=261 total=0), exit=0
+[PASS] T4 negative control: injected 1 DRC violation -> FAIL expected (total=1, by={'Safe Spacing / copperThickness1oz': 1}), exit=1
 RESULT: ALL PASS
 ```
 

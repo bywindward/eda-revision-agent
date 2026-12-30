@@ -29,7 +29,7 @@ description: >-
 ```bash
 lceda-pro --help                                    # 能看到 open/invoke/session/doc 等子命令
 python tools/verify_revision.py --help              # 验证 CLI 可用
-python cases/case3_verify_cli/run_case.py           # 离线自测：6 项全过（不需要 EDA）
+python cases/case3_verify_cli/run_case.py           # 离线自测：7 项全过（含 2 个负对照，不需要 EDA）
 ```
 
 ## 2. 仓库地图（先看真实案例再动手）
@@ -127,6 +127,7 @@ python tools/run_work.py cases/case1_gnss_v69_to_v615/project \
 - 真实记录见 [`docs/model-compatibility.md`](docs/model-compatibility.md)。
 
 ## 7. 已知边界（诚实声明）
+- 更完整的边界/负对照/踩坑见 [`docs/limitations-and-negative-results.md`](docs/limitations-and-negative-results.md)；离线自测会跑 2 个故意做错的反例（删网表引脚、注入 DRC 违规），**必须能抓住才算校验器有效**。
 - 本 Skill 是**有门禁的工作流 + 确定性校验工具**，不是“一句话全自动画板”：需求拆解、器件选型、布局取舍、原理图改网仍需 Agent 依工程实际判断。
 - Case 1/2 的过程脚本部分固定了本机路径/依赖前序状态，作为**可复核样例**；通用验证请用 `tools/verify_revision.py` 与 `tools/run_work.py`。
 - `verify_revision.py` 不做“网络改名但拓扑等价”的识别、不做有意差异白名单；`drc-report` 只归一化结果，不替代 EDA 实机 DRC。

@@ -1,0 +1,14 @@
+{
+  "rule": "自定义配置1",
+  "comps": 125,
+  "pads": 524,
+  "lines": 1684,
+  "vias": 261,
+  "pours": 4,
+  "drc": {
+    "total": 1,
+    "by": {
+      "Safe Spacing / copperThickness1oz": 1
+    }
+  }
+}

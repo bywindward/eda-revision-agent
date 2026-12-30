@@ -1,0 +1,18 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  offline-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Byte-compile tools and case runners
+        run: python -m py_compile tools/verify_revision.py cases/case3_verify_cli/run_case.py
+      - name: Case 3 offline self-test (netlist diff + DRC report, incl. negative controls)
+        run: python cases/case3_verify_cli/run_case.py

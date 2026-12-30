@@ -73,6 +73,17 @@ def main():
               % ("PASS" if c else "FAIL", idx, os.path.relpath(fp, REPO), r["comps"], r["pads"], r["lines"], r["vias"], r["drc_total"], rc))
         ok &= c
 
+    # 4) negative control for DRC report: 1 injected violation must FAIL (exit 1)
+    mut = os.path.join(INP, "drc_mutated_one_violation.json")
+    out4 = os.path.join(tmp, "drc_mutated.json")
+    rc, so, se = run(["drc-report", mut, "--json", out4])
+    r4 = json.load(open(out4, encoding="utf-8"))
+    c4 = (rc == 1 and not r4["passed"] and r4["drc_total"] == 1
+          and r4["drc_by"].get("Safe Spacing / copperThickness1oz") == 1)
+    print("[%s] T4 negative control: injected 1 DRC violation -> FAIL expected (total=%s, by=%s), exit=%d"
+          % ("PASS" if c4 else "FAIL", r4["drc_total"], r4["drc_by"], rc))
+    ok &= c4
+
     print("RESULT:", "ALL PASS" if ok else "SOME FAILED")
     return 0 if ok else 1
 

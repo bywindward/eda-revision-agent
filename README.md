@@ -1,5 +1,7 @@
 # EDA Revision Agent
 
+[![CI](https://github.com/bywindward/eda-revision-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/bywindward/eda-revision-agent/actions/workflows/ci.yml)
+
 **AI-driven incremental revision for EasyEDA Pro / JLCEDA Pro (嘉立创EDA专业版) projects**
 Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 
@@ -8,6 +10,14 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 > 作者：**by Windward**（by 风而上）
 > 状态：**真实案例已跑通 3 个（Case 1 · DRC 0；Case 2 · 横卧重排 + T12/R2/R3 布局优化 · DRC 0；Case 3 · 网表比对 + DRC 报告 CLI）**；已提供通用 Agent Skill（根目录 `SKILL.md`）
 > 真实多 Agent 协同：**AI-A（WorkBuddy）＋ AI-B（DeepSeek Harness）＋ AIC（千问办公）**，同一模型 DeepSeek-V4.1-Flash、3 个不同宿主/平台接力完成本工程（见 §8）
+
+### 30 秒快速验证（不需要嘉立创EDA、不需要 API Key）
+
+```bash
+git clone https://github.com/bywindward/eda-revision-agent.git
+cd eda-revision-agent
+python cases/case3_verify_cli/run_case.py     # 7 项全过（含 2 个注入缺陷负对照）→ RESULT: ALL PASS
+```
 
 ---
 
@@ -109,9 +119,11 @@ eda-revision-agent/
 ├── README.md
 ├── SKILL.md                      # 通用 Agent Skill（工作流 + 门禁 + 异常处理 + 边界）
 ├── LICENSE
+├── .github/workflows/ci.yml      # 离线 CI：编译 + Case 3 自测（含负对照）
 ├── docs/
 │   ├── target-acceptance.md      # 目标验收表（逐条状态 + 证据）
-│   ├── model-compatibility.md    # 模型兼容性实测记录
+│   ├── model-compatibility.md    # 模型兼容与多宿主协同记录
+│   ├── limitations-and-negative-results.md  # 边界 / 负对照 / 踩坑与负结果
 │   └── submission.md             # 报名/作品信息填写稿 + 视频脚本
 ├── cases/
 │   ├── README.md
@@ -170,12 +182,13 @@ python tools/run_work.py \
 python tools/verify_revision.py netlist-diff cases/case3_verify_cli/inputs/case2_sch.protel.txt \
     cases/case3_verify_cli/inputs/case2_pcb.protel.txt --md diff.md
 python tools/verify_revision.py drc-report cases/case2_gnss_v69_relayout/evidence/drc_final.json
-python cases/case3_verify_cli/run_case.py     # 6 项全过 → RESULT: ALL PASS
+python cases/case3_verify_cli/run_case.py     # 7 项全过 → RESULT: ALL PASS（2 项为注入缺陷负对照）
 ```
 
-## 7. 目标验收表
+## 7. 目标验收表与边界
 
-见 [`docs/target-acceptance.md`](docs/target-acceptance.md)（已按实际完成情况更新状态）。
+- 目标验收表见 [`docs/target-acceptance.md`](docs/target-acceptance.md)（已按实际完成情况更新状态）。
+- **已知边界、负对照与负结果**见 [`docs/limitations-and-negative-results.md`](docs/limitations-and-negative-results.md)：DRC 0 不等于充分、未打样/未上电、校验器负对照（删 J5-2 / 注入 1 条违规必须被抓）、多厂商基准未做等，均如实列明。
 
 ## 8. 模型兼容性与多 Agent 协同
 
