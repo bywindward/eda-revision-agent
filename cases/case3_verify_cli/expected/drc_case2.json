@@ -1,0 +1,12 @@
+{
+  "source": "cases/case2_gnss_v69_relayout/evidence/drc_final.json",
+  "rule": "自定义配置1",
+  "comps": 125,
+  "pads": 524,
+  "lines": 1684,
+  "vias": 261,
+  "pours": 4,
+  "drc_total": 0,
+  "drc_by": {},
+  "passed": true
+}

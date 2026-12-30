@@ -1,0 +1,16 @@
+{
+  "same": true,
+  "sch_nets": 80,
+  "pcb_nets": 80,
+  "sch_comps": 125,
+  "pcb_comps": 125,
+  "sch_total_pins": 392,
+  "pcb_total_pins": 392,
+  "only_sch_nets": [],
+  "only_pcb_nets": [],
+  "only_sch_comps": [],
+  "only_pcb_comps": [],
+  "only_sch_pins": [],
+  "only_pcb_pins": [],
+  "net_pin_diffs": []
+}

@@ -6,7 +6,8 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 **参赛话题：#嘉立创EDA AI生态热身赛**
 
 > 作者：**by Windward**（by 风而上）
-> 状态：**真实案例已跑通 2 个（Case 1 · DRC 0；Case 2 · 横卧重排 + T12 布局改造 · DRC 0）**；通用 CLI / Skill 封装进行中
+> 状态：**真实案例已跑通 3 个（Case 1 · DRC 0；Case 2 · 横卧重排 + T12/R2/R3 布局优化 · DRC 0；Case 3 · 网表比对 + DRC 报告 CLI）**；通用 Skill 封装进行中
+> 真实多 Agent 协同：**AI-A（WorkBuddy）＋ AI-B（DeepSeek Harness）＋ AIC（千问办公）** 共同完成本工程（见 §8）
 
 ---
 
@@ -59,7 +60,7 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 |---|---|---|
 | 尺寸（OUTLINE） | 36.1 × 80.3 mm | **72.0 × 36.1 mm**（横卧；OUTLINE 多段线，清掉旧 84.1 mm 残线） |
 | 器件 / 焊盘 | 128 件 / 529 焊盘 | **125 件 / 524 焊盘** |
-| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1638 段 / 254 孔 / 4 块** |
+| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1684 段 / 261 孔 / 4 块**（R3c 终态） |
 | 网络 | 83 网 | **80 网**（Protel2 原理图↔PCB 392 脚逐脚 0 差异） |
 | DRC（重开复验） | total 0 | **total 0**：间距 0 / 未连接 0（规则 0.1 mm） |
 | 成品工程 | — | [`cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3`](cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3) |
@@ -70,6 +71,7 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 - 原理换件（LED4→WS2812B-2020-V6、J5→SH-TF-01A、L2→XFL4020-222MEB、+C39 等）后按横卧重排 125 件；再按用户 6 条要求做 T12：U1 原地转 180°（天线端朝外）、TP1~7 移出按键下方到同面空旷区、LED1~4 靠右板边、U12/U13 移到右下安静区（距 L2 由 6.2/9.4 mm → ≈52/59 mm）、OUTLINE 84.1→72.0、125/125 位号角度与器件对齐；
 - 布线：Freerouting 2.6.0（Java 25，`-mp 12 -mt 2 --router.optimizer.enabled=false`）→ 内嵌 SES 导入 → 重灌 4 铺铜 → 用自写离线 **A***（6 层 0.25 mm 栅格）分三步清掉 14 条间距 + 26 条 NC（13 个未布通网络），含通孔焊盘跨层 / EP 多边形 bbox / 定位孔障碍建模；
 - 验证：重开无头工程 DRC total 0；Protel2 网表 80 网逐脚 0 差异；EDA 原生导出 Gerber（含 6 层铜/钻孔）。
+- 设计审计后的增量优化（R2/R3，均在 DRC 0 + 网表 0 差下完成并推送）：电源主干 209 段原位加宽（VSYS/BAT+/3V3/VUSB/VBUS 12~32 mil）；去耦电容移到对应引脚旁（U1.pin2 / U8.42-43 / U12 / U13）；L2 移到 U3 正下方、SW 线加粗；屏幕背面禁布（C9/C10/C11/C25 迁到屏框外顶条带，LED2_A 改道）；C30/Q3/R27/R28/R32 屏边微调。
 - 关键坑：EDA `Line` API 删不掉 OUTLINE 层旧线（改 epcb2 文本并备份）；POLYGON 焊盘 DRC 按 bbox 判；通孔焊盘跨层、定位孔半径要按实际 FILL 算；新走线会切断靠铺铜的 GND 连接（需补过孔落主平面）。
 
 完整工程、脚本、原始返回都在 `cases/case2_gnss_v69_relayout/`。
@@ -98,7 +100,7 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 改版记录 + 可打样工程 / Gerber
 ```
 
-> 当前状态：Case 1 已按上述 5 步完整走通一次（人工/Agent 驱动脚本）；第 [1] 步的一键化解析、ECO 自动生成与 Skill 封装仍在补齐。
+> 当前状态：Case 1 / Case 2 已按上述 5 步完整走通（人工/Agent 驱动脚本）；Case 3 已提供**一键网表逐脚比对 + DRC 报告 CLI**（`tools/verify_revision.py`，零第三方依赖、可离线运行）；第 [1] 步的一键化解析、ECO 自动生成与通用 Skill 封装仍在补齐。
 
 ## 4. 仓库结构
 
@@ -113,10 +115,12 @@ eda-revision-agent/
 ├── cases/
 │   ├── README.md
 │   ├── case1_gnss_v69_to_v615/   # ✅ 实测案例 1（成品工程 + 证据 + 脚本）
-│   └── case2_gnss_v69_relayout/  # ✅ 实测案例 2（横卧重排 + T12 布局改造 + DRC 0）
+│   ├── case2_gnss_v69_relayout/  # ✅ 实测案例 2（横卧重排 + T12/R2/R3 布局优化 + DRC 0）
+│   └── case3_verify_cli/         # ✅ 实测案例 3（网表逐脚比对 + DRC 报告 CLI，含自测）
 └── tools/
     ├── README.md
-    └── run_work.py               # 无头执行 JS 的封装
+    ├── run_work.py               # 无头执行 JS 的封装
+    └── verify_revision.py        # 零依赖验证 CLI：netlist-diff / drc-report
 ```
 
 ## 5. 安装与运行
@@ -148,24 +152,49 @@ python tools/run_work.py \
 |---|---|---|---|
 | Case 1 | 原生 V69 → V6.15(13P)：换器件 + 布局/走线回填 + 网表/DRC | 网表 83 网一致、DRC total 0 | ✅ 已实测（2026-12-25） |
 | Case 2 | 同一板横卧重排（72×36.1）+ T12 布局/旋转/丝印/传感器修正 + Freerouting+A* 重布 + DRC 0 | 尺寸/旋转/位号角度正确，网表 80 网 0 差，DRC total 0 | ✅ 已实测（2026-12-27） |
-| Case 3 | （待补）一键网表比对 + DRC 报告 CLI | 差异 0，输出可读报告 | ⬜ 规划中 |
+| Case 3 | 一键网表比对 + DRC 报告 CLI（`tools/verify_revision.py`）：Protel2 逐脚比对 + 多种 DRC JSON 归一化 | Case 2 真网表 80 网/392 脚 0 差；注入缺陷（删 J5-2）能检出；Case 1/2 DRC 报告 total 0 | ✅ 已实测（2026-12-30） |
 
 验证对象：在研 6 层 GNSS 追踪板（本仓库公开其设计快照；**尚未打样/上电实测**）。
-详见 [`cases/README.md`](cases/README.md)。
+详见 [`cases/README.md`](cases/README.md)。Case 3 可离线一键自测：
+
+```bash
+python tools/verify_revision.py netlist-diff cases/case3_verify_cli/inputs/case2_sch.protel.txt \
+    cases/case3_verify_cli/inputs/case2_pcb.protel.txt --md diff.md
+python tools/verify_revision.py drc-report cases/case2_gnss_v69_relayout/evidence/drc_final.json
+python cases/case3_verify_cli/run_case.py     # 6 项全过 → RESULT: ALL PASS
+```
 
 ## 7. 目标验收表
 
 见 [`docs/target-acceptance.md`](docs/target-acceptance.md)（已按实际完成情况更新状态）。
 
-## 8. 模型兼容性
+## 8. 模型兼容性与多 Agent 协同
 
-目前仅实测 1 家：
+### 8.1 多 Agent / 多平台协同开发（真实交付记录）
+
+本项目的三个真实案例不是单一模型一次性生成的，而是 **3 个不同厂商/宿主的 AI Agent 在同一个协作台（`AI协作台/`，写锁 + 交接文档 + 追加式知识库）里接力完成**：
+
+| 署名 | 宿主 / 平台 | 模型 / 厂商 | 实际承担的工作 | 证据 |
+|---|---|---|---|---|
+| **AI-A** | WorkBuddy Agent | DeepSeek-V4.1-Flash（DeepSeek） | 协作规则与写锁、知识交接手册、Case 1 原生 V69→V6.15(13P) 回填与 DRC 0、精确渲染脚本 `render_exact.py`、Case 3 校验 CLI 与文档 | 本仓库 Case 1、`tools/verify_revision.py`、`cases/case3_verify_cli/`；`AI协作台/03_工作日志.md` |
+| **AI-B** | DeepSeek Harness | DeepSeek（具体版本以平台为准） | KiCad 母版 V6.20/V6.21 电气体检与修复（GND 缝合孔、丝印/courtyard、主干加粗）、把 KiCad V6.21 导入为立创EDA原生工程（为 V69 券合规路线铺路） | `AI协作台/03_工作日志.md` 2026-12-19 各条、`GNSS_Board/_lab/eda/` 导入脚本 |
+| **AIC** | 千问办公 | 通义千问（Qwen，具体版本以平台为准） | T12 横卧布局改造（U1 转 180°、TP/LED/传感器挪位、OUTLINE 84.1→72、位号角度对齐）、Freerouting+A* 重布清零 DRC、R2/R3 设计审计优化、Case 2 成品与证据提交 | 本仓库 Case 2、`docs/target-acceptance.md`、`AI协作台/03_工作日志.md` 2026-12-27 各条、`AI协作台/08_全量知识交接手册_给任意AI.md` §11.2 |
+
+> 这是**真实工程接力记录**（不同 Agent 各做一段、通过文件与锁交接），**不是**“同一 Skill 在多家模型上横向基准测试”；两者不混为一谈。
+
+### 8.2 同任务模型兼容性实测
 
 | 厂商 | 模型 | 宿主 | 测试案例 | 结果 |
 |---|---|---|---|---|
 | DeepSeek | DeepSeek-V4.1-Flash | WorkBuddy Agent | Case 1（2026-12-25） | 完成整轮回填与复验，DRC total 0 |
 
-其它厂商/模型尚未实测，不列入已验证明细。记录见 [`docs/model-compatibility.md`](docs/model-compatibility.md)。
+其它厂商/模型在同一任务上的横向实测尚未完成，不列入已验证明细。完整记录见 [`docs/model-compatibility.md`](docs/model-compatibility.md)。
+
+### 8.3 给其他 Agent 的移植提示
+
+- 本仓库的交付形态是 **CLI + JS 脚本 + 验证/证据链**（`lceda-pro` 无头调用），不绑定某个 Agent 宿主；
+- 把 `AI协作台/` 的工作协议（写锁 `lock.py`、`03_工作日志.md` 追加、`08_全量知识交接手册` §11.2 精华笔记）一起带走，任何 Agent 都能按同样流程接力；
+- 若要在更多模型上做横向基准，最小复现命令：`python tools/run_work.py <project> <scripts/work_final_verify.js> out.json`，判据见 `docs/model-compatibility.md`。
 
 ## 9. 许可
 

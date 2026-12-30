@@ -1,9 +1,13 @@
 # tools
 
-当前已放入真实案例用到的运行脚本；通用化 CLI / Agent Skill 封装仍在进行中。
+当前已放入真实案例用到的运行脚本与验证 CLI；通用 Agent Skill 封装仍在进行中。
 
 ## 目录
 
+- [`verify_revision.py`](verify_revision.py)：**零依赖验证 CLI（Case 3）**
+  - `netlist-diff SCH.protel PCB.protel [--json OUT] [--md OUT]`：Protel2 网表逐网逐脚比对；一致 exit 0，有差异 exit 1
+  - `drc-report DRC.json [--json OUT] [--md OUT]`：归一化 `drc_final.json` / `drc_summary.json` / `final_verify_raw.json` 并输出可读报告；total 0 → exit 0
+  - 自测：`python cases/case3_verify_cli/run_case.py`（6 项全过）
 - [`run_work.py`](run_work.py)：无头运行入口 —— `lceda-pro open --headless true` 获取 `sessionId`，`invoke --code-file` 执行 JS，最后关闭会话。使用前把文件顶部 `EXE` 改为本机 `lceda-pro.exe` 路径。
 - [`../cases/case1_gnss_v69_to_v615/scripts/`](../cases/case1_gnss_v69_to_v615/scripts/)：Case 1 实际用到的 JS 脚本与数据：
   - `work_fp_write2.js` + `fp_targets3.json`：封装源焊盘几何对齐（含圆角）
