@@ -11,7 +11,7 @@
 | 作品材料 | 公开仓库（README + `docs/` + Case 1 / Case 2 成品工程与证据）；如必须传附件，可上传仓库 ZIP（GitHub → Code → Download ZIP）或本文件导出的 PDF |
 | GitHub 公开仓库地址 | https://github.com/bywindward/eda-revision-agent |
 | 项目演示视频 | **待录制/待上传**（脚本与发布文案见下；上传后把链接填到这里） |
-| 已验证的全球模型厂商 | 同任务横向实测 **1 家：DeepSeek（DeepSeek-V4.1-Flash）**；另附真实多 Agent 协同记录（WorkBuddy、DeepSeek Harness、千问办公 三个宿主，底层模型均为 DeepSeek-V4.1-Flash），不作为横向基准计数。详见 `docs/model-compatibility.md` |
+| 已验证的全球模型厂商 | 同任务横向实测 **1 家：DeepSeek（DeepSeek-V4.1-Flash）**；项目历程实际使用过同厂商 **4 个模型版本**（DeepSeek V4 Pro → V4.1 Flash → V4.1 Flash 1017 → DeepSeek Flash 1214，不做同任务受控基准，不折算为多家厂商）；另有真实多 Agent 协同记录（WorkBuddy、DeepSeek Harness、千问办公，底层均为 DeepSeek-V4.1-Flash）。详见 `docs/model-compatibility.md` |
 | 确认话题 | README.md 已含原样话题 `#嘉立创EDA AI生态热身赛`；视频发布信息发布时务必原样带上同一话题（见下） |
 
 ## 2. 立项目标完成情况简述（≤2000 字，可直接粘贴）
@@ -35,7 +35,7 @@
 【当前未完成/如实说明】
 - 3 个可运行测试案例已全部完成（Case 1 回填换件、Case 2 横卧重排+T12/R2/R3 布局优化、Case 3 网表比对+DRC 报告 CLI）；已提供通用 `SKILL.md`（详见根目录）。
 - 演示视频待录制；板子目前完成 EDA 设计与 DRC 验证，尚未打样/上电实测。
-- 同任务横向模型实测仅 1 家：DeepSeek DeepSeek-V4.1-Flash（WorkBuddy Agent）；其它厂商未做同任务基准，不虚报。真实多 Agent 协同已记录（WorkBuddy + DeepSeek Harness + 千问办公，同为 DeepSeek-V4.1-Flash）。
+- 同任务横向模型实测仅 1 家：DeepSeek DeepSeek-V4.1-Flash（WorkBuddy Agent）；其它厂商未做同任务基准，不虚报。项目历程中实际使用过 DeepSeek 同一厂商 **4 个模型版本**（DeepSeek V4 Pro、DeepSeek V4.1 Flash、DeepSeek V4.1 Flash 1017、DeepSeek Flash 1214），未做同任务受控对比，只作真实使用记录。真实多 Agent 协同已记录（WorkBuddy + DeepSeek Harness + 千问办公，同为 DeepSeek-V4.1-Flash）。
 
 ## 3. 演示视频脚本（建议 4–5 分钟，2026-12-30 按 3 个案例更新）
 

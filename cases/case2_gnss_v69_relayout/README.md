@@ -185,3 +185,17 @@ SW1 朝向结论（本轮早先）：rot 270（拨柄朝板内，与 EDA/3D 一�
 - 验证：新会话 diag total 0 passed；`work_final_verify.js` **DRC total 0**；125/524/**1684 线/261 孔**/4 铺铜；网表 80 网 392 脚 **0 差**；Gerber 重导；渲染重出。
 - 备份：`BAK_WORK_RELAYOUT_20261227_R3c_start.epcb2`（改前=R3b）/ `..._R3c_ok.epcb2`（成功态）。
 - 仍待做：J5 转向 180°+SD 重布+TP10；U4 电池座；F1 近 J1；45° 直角整理；4G_BOOT/RESET→ESP32 IO3/IO40 烧录桥（改 sch+核 1.8V 域）。
+
+---
+
+## 13. 2026-12-30 嘉立创EDA 3D 预览实拍（无头光栅渲染，只读导出）
+
+> 用 LCEDA Pro 4.1.128 原生 3D 预览（`dmt_EditorControl.openPcb3DPreview` + `pcb_3DPreview.setCamera` + `getCurrentRenderedAreaImage`，webgpu 引擎 41,116 场景图元）在**临时工程副本**上无头导出，未改动 `WORK_RELAYOUT`/工程；原图 2160×1780，仅裁黑边。
+
+| 正面 F（模组面：4G 左 / ESP32 中 / GNSS 右） | 背面 B（屏幕面：13P 屏座 / 三键 / USB-C / TP） |
+|---|---|
+| ![3D front](evidence/pcb_3d_front.png) | ![3D back](evidence/pcb_3d_back.png) |
+
+- 原图文件：[`evidence/pcb_3d_front.png`](evidence/pcb_3d_front.png)（2044×949）、[`evidence/pcb_3d_back.png`](evidence/pcb_3d_back.png)（1727×806）
+- 采集脚本：[`scripts/capture_3d.js`](scripts/capture_3d.js)（只读；运行方法 `python tools/run_work.py <工程副本> cases/case2_gnss_v69_relayout/scripts/capture_3d.js out.json`，解码 `value` 里的 `front/back.b64` 即得 PNG；换板需改文件顶部相机中心 `C`）
+- 说明：3D 预览只影响展示，不参与 DRC；DRC 0 / 网表 0 差仍以 `evidence/drc_final.json`、`evidence/netlist_compare.json` 为准。

@@ -76,6 +76,14 @@ python cases/case3_verify_cli/run_case.py     # 7 项全过（含 2 个注入缺
 | 成品工程 | — | [`cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3`](cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3) |
 | 案例说明与证据 | — | [`cases/case2_gnss_v69_relayout/README.md`](cases/case2_gnss_v69_relayout/README.md) |
 
+**嘉立创EDA 3D 预览实拍**（`lceda-pro` 4.1.128 原生 3D 预览无头只读导出，非外部建模）：
+
+| 正面 F（模组面：4G 左 / ESP32 中 / GNSS 右） | 背面 B（屏幕面：13P 屏座 / 三键 / USB-C / TP） |
+|---|---|
+| ![3D front](cases/case2_gnss_v69_relayout/evidence/pcb_3d_front.png) | ![3D back](cases/case2_gnss_v69_relayout/evidence/pcb_3d_back.png) |
+
+> 原图与采集脚本：`cases/case2_gnss_v69_relayout/evidence/pcb_3d_{front,back}.png`、`scripts/capture_3d.js`（`openPcb3DPreview → setCamera → getCurrentRenderedAreaImage`，只读临时副本）。
+
 **本次实测的关键技术点：**
 
 - 原理换件（LED4→WS2812B-2020-V6、J5→SH-TF-01A、L2→XFL4020-222MEB、+C39 等）后按横卧重排 125 件；再按用户 6 条要求做 T12：U1 原地转 180°（天线端朝外）、TP1~7 移出按键下方到同面空旷区、LED1~4 靠右板边、U12/U13 移到右下安静区（距 L2 由 6.2/9.4 mm → ≈52/59 mm）、OUTLINE 84.1→72.0、125/125 位号角度与器件对齐；
@@ -210,7 +218,7 @@ python cases/case3_verify_cli/run_case.py     # 7 项全过 → RESULT: ALL PASS
 |---|---|---|---|---|
 | DeepSeek | DeepSeek-V4.1-Flash | WorkBuddy Agent | Case 1（2026-12-25） | 完成整轮回填与复验，DRC total 0 |
 
-目前同一任务只实测了 DeepSeek 一家厂商（DeepSeek-V4.1-Flash）；其它厂商/模型在同一任务上的横向实测尚未完成，不列入已验证明细。完整记录见 [`docs/model-compatibility.md`](docs/model-compatibility.md)。
+目前同一任务只实测了 DeepSeek 一家厂商（DeepSeek-V4.1-Flash）；其它厂商/模型在同一任务上的横向实测尚未完成，不列入已验证明细。项目历程中实际使用过的 **DeepSeek 同厂商模型版本共 4 个**（DeepSeek V4 Pro → V4.1 Flash → V4.1 Flash 1017 → DeepSeek Flash 1214，用户确认，未做同任务受控横向基准，不折算为多家厂商）。完整记录见 [`docs/model-compatibility.md`](docs/model-compatibility.md)。
 
 ### 8.3 给其他 Agent 的移植提示
 
