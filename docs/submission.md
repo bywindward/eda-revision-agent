@@ -11,7 +11,7 @@
 | 作品材料 | 公开仓库（README + `docs/` + Case 1 / Case 2 成品工程与证据）；如必须传附件，可上传仓库 ZIP（GitHub → Code → Download ZIP）或本文件导出的 PDF |
 | GitHub 公开仓库地址 | https://github.com/bywindward/eda-revision-agent |
 | 项目演示视频 | **待录制/待上传**（脚本与发布文案见下；上传后把链接填到这里） |
-| 已验证的全球模型厂商 | 同任务横向实测 **1 家：DeepSeek（DeepSeek-V4.1-Flash）**；另附真实多 Agent 协同记录（WorkBuddy/DeepSeek、DeepSeek Harness、千问办公/通义千问），不作为横向基准计数。详见 `docs/model-compatibility.md` |
+| 已验证的全球模型厂商 | 同任务横向实测 **1 家：DeepSeek（DeepSeek-V4.1-Flash）**；另附真实多 Agent 协同记录（WorkBuddy、DeepSeek Harness、千问办公 三个宿主，底层模型均为 DeepSeek-V4.1-Flash），不作为横向基准计数。详见 `docs/model-compatibility.md` |
 | 确认话题 | README.md 已含原样话题 `#嘉立创EDA AI生态热身赛`；视频发布信息发布时务必原样带上同一话题（见下） |
 
 ## 2. 立项目标完成情况简述（≤2000 字，可直接粘贴）
@@ -29,12 +29,13 @@
 4. 交付物：成品原生 EDA 工程（可直接用嘉立创EDA专业版打开）、器件改动清单、Protel 网表与比对报告、DRC 原始验证结果、过程脚本，均放在公开仓库 cases/case1_gnss_v69_to_v615/ 下。
 5. 真实整板案例 Case 2（2026-12-27，后续 R2/R3 迭代至 R3c）：同一原生工程由竖版 36.1×80.3 改为横卧 72.0×36.1（R3c 终态：125 件/524 焊盘/1684 线/261 孔/4 铺铜/80 网），并按用户 6 条要求做 T12 布局修正：U1 原地转 180° 使天线端朝外、TP1~7 移出按键下方到同面空旷区、LED1~4 靠右板边（LED4=WS2812B-2020）、U12/U13 移右下安静区（距 L2 由 6.2/9.4 mm→≈52/59 mm）、OUTLINE 84.1→72.0、125/125 位号角度与器件对齐；Freerouting + 自写离线 A* 分三步清掉 14 条间距 + 26 条未连接（13 个未布通网络）；重开复验 DRC total 0，Protel2 网表 80 网 392 脚逐脚 0 差异，并原生导出 Gerber。后续 R2/R3 审计优化（电源主干 209 段原位加宽、去耦贴引脚、L2 移到 U3 正下方、屏幕背面禁布等）均在 DRC 0 + 网表 0 差下完成。证据在 cases/case2_gnss_v69_relayout/ 下。
 6. 真实整板案例 Case 3（2026-12-30）：交付零第三方依赖验证 CLI `tools/verify_revision.py`——`netlist-diff` 对原理图/PCB 的 Protel2 网表逐网逐脚比对（输出 JSON/Markdown，一致 exit 0、差异 exit 1）；`drc-report` 归一化 `drc_final.json`/`drc_summary.json`/`final_verify_raw.json` 输出统一 DRC 报告。用 Case 2 真实网表（80 网/392 脚/0 差）、注入缺陷网表（删 J5-2 能准确检出 SD_CS 差 1 脚）与 Case 1/2 四份 DRC 证据自测，6 项全过（`cases/case3_verify_cli/run_case.py`）。
-7. 真实多 Agent 协同（2026-12-19~30）：项目由 3 个不同宿主的 AI Agent 在同一协作台接力完成——AI-A（WorkBuddy / DeepSeek-V4.1-Flash）负责协作规则、Case 1、渲染与验证 CLI；AI-B（DeepSeek Harness）负责 KiCad 母版电气体检修复与 EDA 导入；AIC（千问办公 / 通义千问）负责 T12 横卧重排、DRC 清零、R2/R3 优化与 Case 2 提交。通过写锁、只追加日志、强制“精华笔记”机制交接；详见 docs/model-compatibility.md（如实注明：这是多 Agent 协同开发记录，不等同于同任务多模型横向基准）。
+7. 真实多 Agent 协同（2026-12-19~30）：项目由 3 个不同宿主/平台的 AI Agent 在同一协作台接力完成（底层模型均为 DeepSeek-V4.1-Flash）——AI-A（WorkBuddy）负责协作规则、Case 1、渲染、验证 CLI 与通用 SKILL.md；AI-B（DeepSeek Harness）负责 KiCad 母版电气体检修复与 EDA 导入；AIC（千问办公）负责 T12 横卧重排、DRC 清零、R2/R3 优化与 Case 2 提交。通过写锁、只追加日志、强制“精华笔记”机制交接；详见 docs/model-compatibility.md（如实注明：这是同一模型跨宿主协同开发记录，不等同于多厂商横向基准）。
+8. 通用 Agent Skill：仓库根目录提供 `SKILL.md`（面向任意支持的 Agent，含前置条件、7 步工作流、机器判定的验证门禁、命令示例、安全红线与已知边界），配套 `tools/verify_revision.py`、`tools/run_work.py` 与 Case 1/2/3 可直接跑。
 
 【当前未完成/如实说明】
-- 3 个可运行测试案例已全部完成（Case 1 回填换件、Case 2 横卧重排+T12/R2/R3 布局优化、Case 3 网表比对+DRC 报告 CLI）；一键化 Agent Skill（SKILL.md）封装仍在补齐。
+- 3 个可运行测试案例已全部完成（Case 1 回填换件、Case 2 横卧重排+T12/R2/R3 布局优化、Case 3 网表比对+DRC 报告 CLI）；已提供通用 `SKILL.md`（详见根目录）。
 - 演示视频待录制；板子目前完成 EDA 设计与 DRC 验证，尚未打样/上电实测。
-- 同任务横向模型实测仅 1 家：DeepSeek DeepSeek-V4.1-Flash（WorkBuddy Agent）；其它厂商未做同任务基准，不虚报。真实多 Agent 协同已记录（WorkBuddy + DeepSeek Harness + 千问办公）。
+- 同任务横向模型实测仅 1 家：DeepSeek DeepSeek-V4.1-Flash（WorkBuddy Agent）；其它厂商未做同任务基准，不虚报。真实多 Agent 协同已记录（WorkBuddy + DeepSeek Harness + 千问办公，同为 DeepSeek-V4.1-Flash）。
 
 ## 3. 演示视频脚本（建议 4–5 分钟，2026-12-30 按 3 个案例更新）
 

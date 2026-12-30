@@ -31,7 +31,7 @@
 
 | # | 验收项 | 验收方法 | 证据 | 状态 |
 |---|---|---|---|---|
-| D1 | 交付 Agent Skill / Workflow 可运行形态 | 按 README 安装运行 | `tools/run_work.py`、`tools/verify_revision.py` + Case 1/2/3 脚本可跑；通用 Agent Skill（SKILL.md）封装仍未完成 | 🟡 |
+| D1 | 交付 Agent Skill / Workflow 可运行形态 | 按 README 安装运行 | 根目录 `SKILL.md`（通用 Agent Skill：前置条件/Step 0~6 工作流/验证门禁/异常处理/边界）；`tools/run_work.py`、`tools/verify_revision.py` + Case 1/2/3 可跑；离线自测 `cases/case3_verify_cli/run_case.py` ALL PASS | ✅ |
 | D2 | 至少 3 个可运行测试案例 | 逐个跑通 | **3/3**：Case 1（回填+换件）、Case 2（横卧重排+T12/R2/R3 布局优化）、Case 3（`tools/verify_revision.py` 网表比对+DRC 报告，`run_case.py` 6 项全过） | ✅ |
 | D3 | 真实 6 层 GNSS 板改版案例通过：网表逐脚一致、DRC 无电气违规 | Case 运行记录 | Case 1 `drc_summary.json` total 0 / `netlist_compare.json` 0 意外差异；Case 2 `evidence/drc_final.json` total 0、`evidence/netlist_compare.json` 80 网 392 脚 0 差异；Case 3 独立复核同上 | ✅ |
 | D4 | 演示视频（场景/操作/结果/异常处理/完成情况） | 视频链接 | 尚未录制；脚本/发布文案见 `docs/submission.md` | ⬜ |

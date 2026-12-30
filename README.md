@@ -6,8 +6,8 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 **参赛话题：#嘉立创EDA AI生态热身赛**
 
 > 作者：**by Windward**（by 风而上）
-> 状态：**真实案例已跑通 3 个（Case 1 · DRC 0；Case 2 · 横卧重排 + T12/R2/R3 布局优化 · DRC 0；Case 3 · 网表比对 + DRC 报告 CLI）**；通用 Skill 封装进行中
-> 真实多 Agent 协同：**AI-A（WorkBuddy）＋ AI-B（DeepSeek Harness）＋ AIC（千问办公）** 共同完成本工程（见 §8）
+> 状态：**真实案例已跑通 3 个（Case 1 · DRC 0；Case 2 · 横卧重排 + T12/R2/R3 布局优化 · DRC 0；Case 3 · 网表比对 + DRC 报告 CLI）**；已提供通用 Agent Skill（根目录 `SKILL.md`）
+> 真实多 Agent 协同：**AI-A（WorkBuddy）＋ AI-B（DeepSeek Harness）＋ AIC（千问办公）**，同一模型 DeepSeek-V4.1-Flash、3 个不同宿主/平台接力完成本工程（见 §8）
 
 ---
 
@@ -100,13 +100,14 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 改版记录 + 可打样工程 / Gerber
 ```
 
-> 当前状态：Case 1 / Case 2 已按上述 5 步完整走通（人工/Agent 驱动脚本）；Case 3 已提供**一键网表逐脚比对 + DRC 报告 CLI**（`tools/verify_revision.py`，零第三方依赖、可离线运行）；第 [1] 步的一键化解析、ECO 自动生成与通用 Skill 封装仍在补齐。
+> 当前状态：Case 1 / Case 2 已按上述 5 步完整走通（人工/Agent 驱动脚本）；Case 3 已提供**一键网表逐脚比对 + DRC 报告 CLI**（`tools/verify_revision.py`，零第三方依赖、可离线运行）；通用 Agent Skill 见根目录 [`SKILL.md`](SKILL.md)；第 [1] 步的一键化解析与 ECO 自动生成仍待补齐。
 
 ## 4. 仓库结构
 
 ```
 eda-revision-agent/
 ├── README.md
+├── SKILL.md                      # 通用 Agent Skill（工作流 + 门禁 + 异常处理 + 边界）
 ├── LICENSE
 ├── docs/
 │   ├── target-acceptance.md      # 目标验收表（逐条状态 + 证据）
@@ -128,8 +129,16 @@ eda-revision-agent/
 前置条件：
 
 - 嘉立创EDA专业版（`lceda-pro`）4.1.128（本次验证版本；CLI 随桌面客户端自带）
-- Python 3
-- AI Agent 宿主（本次实测为 WorkBuddy）
+- Python 3（`tools/verify_revision.py` 零第三方依赖）
+- AI Agent 宿主：任何能读 `SKILL.md` 并运行本地命令的 Agent 均可；本项目实测宿主为 WorkBuddy、DeepSeek Harness、千问办公（模型均为 DeepSeek-V4.1-Flash）
+
+**作为 Agent Skill 使用**：把本仓库加入你的 Agent 的 skills 目录（或直接把根目录 [`SKILL.md`](SKILL.md) 作为工作手册读给 Agent），按其中 Step 0~6 执行与验收。核心命令：
+
+```bash
+python cases/case3_verify_cli/run_case.py                 # 离线自测，应输出 ALL PASS
+python tools/verify_revision.py netlist-diff sch.protel pcb.protel --md diff.md
+python tools/verify_revision.py drc-report evidence/drc_final.json --md drc.md
+```
 
 重跑 Case 1 最终校验（不改工程）：
 
@@ -170,17 +179,17 @@ python cases/case3_verify_cli/run_case.py     # 6 项全过 → RESULT: ALL PASS
 
 ## 8. 模型兼容性与多 Agent 协同
 
-### 8.1 多 Agent / 多平台协同开发（真实交付记录）
+### 8.1 多 Agent / 多平台协同开发（真实交付记录：同一模型，3 个宿主）
 
-本项目的三个真实案例不是单一模型一次性生成的，而是 **3 个不同厂商/宿主的 AI Agent 在同一个协作台（`AI协作台/`，写锁 + 交接文档 + 追加式知识库）里接力完成**：
+本项目的三个真实案例不是单一 Agent 一次性生成的，而是 **3 个不同宿主/平台的 AI Agent（底层模型均为 DeepSeek-V4.1-Flash）在同一个协作台（`AI协作台/`，写锁 + 交接文档 + 追加式知识库）里接力完成**：
 
-| 署名 | 宿主 / 平台 | 模型 / 厂商 | 实际承担的工作 | 证据 |
+| 署名 | 宿主 / 平台 | 模型 | 实际承担的工作 | 证据 |
 |---|---|---|---|---|
-| **AI-A** | WorkBuddy Agent | DeepSeek-V4.1-Flash（DeepSeek） | 协作规则与写锁、知识交接手册、Case 1 原生 V69→V6.15(13P) 回填与 DRC 0、精确渲染脚本 `render_exact.py`、Case 3 校验 CLI 与文档 | 本仓库 Case 1、`tools/verify_revision.py`、`cases/case3_verify_cli/`；`AI协作台/03_工作日志.md` |
-| **AI-B** | DeepSeek Harness | DeepSeek（具体版本以平台为准） | KiCad 母版 V6.20/V6.21 电气体检与修复（GND 缝合孔、丝印/courtyard、主干加粗）、把 KiCad V6.21 导入为立创EDA原生工程（为 V69 券合规路线铺路） | `AI协作台/03_工作日志.md` 2026-12-19 各条、`GNSS_Board/_lab/eda/` 导入脚本 |
-| **AIC** | 千问办公 | 通义千问（Qwen，具体版本以平台为准） | T12 横卧布局改造（U1 转 180°、TP/LED/传感器挪位、OUTLINE 84.1→72、位号角度对齐）、Freerouting+A* 重布清零 DRC、R2/R3 设计审计优化、Case 2 成品与证据提交 | 本仓库 Case 2、`docs/target-acceptance.md`、`AI协作台/03_工作日志.md` 2026-12-27 各条、`AI协作台/08_全量知识交接手册_给任意AI.md` §11.2 |
+| **AI-A** | WorkBuddy Agent | DeepSeek-V4.1-Flash | 协作规则与写锁、知识交接手册、Case 1 原生 V69→V6.15(13P) 回填与 DRC 0、精确渲染脚本 `render_exact.py`、Case 3 校验 CLI、SKILL.md 与文档 | 本仓库 Case 1、`tools/verify_revision.py`、`cases/case3_verify_cli/`、`SKILL.md`；`AI协作台/03_工作日志.md` |
+| **AI-B** | DeepSeek Harness | DeepSeek-V4.1-Flash | KiCad 母版 V6.20/V6.21 电气体检与修复（GND 缝合孔、丝印/courtyard、主干加粗）、把 KiCad V6.21 导入为立创EDA原生工程（为 V69 券合规路线铺路） | `AI协作台/03_工作日志.md` 2026-12-19 各条、`GNSS_Board/_lab/eda/` 导入脚本 |
+| **AIC** | 千问办公 | DeepSeek-V4.1-Flash | T12 横卧布局改造（U1 转 180°、TP/LED/传感器挪位、OUTLINE 84.1→72、位号角度对齐）、Freerouting+A* 重布清零 DRC、R2/R3 设计审计优化、Case 2 成品与证据提交 | 本仓库 Case 2、`docs/target-acceptance.md`、`AI协作台/03_工作日志.md` 2026-12-27 各条、`AI协作台/08_全量知识交接手册_给任意AI.md` §11.2 |
 
-> 这是**真实工程接力记录**（不同 Agent 各做一段、通过文件与锁交接），**不是**“同一 Skill 在多家模型上横向基准测试”；两者不混为一谈。
+> 说明：这是**真实工程接力记录**（同一模型、3 个不同宿主/平台各做一段，通过文件与锁交接），**不是**“多家模型厂商横向基准测试”；不把宿主数折算为已验证模型厂商数。
 
 ### 8.2 同任务模型兼容性实测
 
@@ -188,7 +197,7 @@ python cases/case3_verify_cli/run_case.py     # 6 项全过 → RESULT: ALL PASS
 |---|---|---|---|---|
 | DeepSeek | DeepSeek-V4.1-Flash | WorkBuddy Agent | Case 1（2026-12-25） | 完成整轮回填与复验，DRC total 0 |
 
-其它厂商/模型在同一任务上的横向实测尚未完成，不列入已验证明细。完整记录见 [`docs/model-compatibility.md`](docs/model-compatibility.md)。
+目前同一任务只实测了 DeepSeek 一家厂商（DeepSeek-V4.1-Flash）；其它厂商/模型在同一任务上的横向实测尚未完成，不列入已验证明细。完整记录见 [`docs/model-compatibility.md`](docs/model-compatibility.md)。
 
 ### 8.3 给其他 Agent 的移植提示
 
