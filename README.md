@@ -1,8 +1,8 @@
-# EDA Revision Agent
+# 高精度 GNSS 模块定位板 · EDA Revision Agent
 
 [![CI](https://github.com/bywindward/eda-revision-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/bywindward/eda-revision-agent/actions/workflows/ci.yml)
 
-> **让 AI Agent 在嘉立创EDA专业版工程里完成可验证的改版：原理图改版 → PCB 同步 → 重排重布 → DRC 0 → 网表逐脚 0 差，每一步都有证据可查。**
+> **一块以高精度 GNSS 模块为核心的真实 6 层定位板 + 让 AI Agent 在嘉立创EDA专业版里完成可验证的改版：原理图改版 → PCB 同步 → 重排重布 → DRC 0 → 网表逐脚 0 差，每一步都有证据可查。**
 
 嘉立创EDA「AI驱动硬件开发工具生态热身赛」参赛项目 · AI Agent 赛道 · `#嘉立创EDA AI生态热身赛`
 
@@ -12,13 +12,13 @@
 > 进展：Case 1（V69 → V6.15 回填，DRC 0）· Case 2（横卧重排 + T12/R2/R3 布局与布线优化，DRC 0）· Case 3（网表逐脚比对 + DRC 报告 CLI）均已跑通。
 > 多 Agent 协同：AI-A（WorkBuddy）＋ AI-B（DeepSeek Harness）＋ AIC（千问办公），同一模型 DeepSeek-V4.1-Flash 在 3 个宿主间接力完成本工程（见 §8）。
 
-## 真实载体：GNSS Board V69
+## 板载核心：高精度 GNSS 模块 E108-GN07IS
 
-三个案例跑的是同一块真实工程板：一块 6 层、72.0 × 36.1 mm，集成 9 轴姿态感知与 4G 回传的定位终端板（下列器件均取自实际工程 BOM）。
+这块板最重要的特点就是 **U5 高精度 GNSS 模块——亿佰特 E108-GN07IS**：双频多模（BDS / GPS / GLONASS / Galileo / QZSS / SBAS），标称定位精度 **0.5 m**，内置 IMU 组合导航，支持 AGPS（首次定位 1.5 s、冷启动 28 s、热启动 1.0 s），带 1PPS 秒脉冲输出。围绕它，板上配置了六轴 IMU、三轴磁力计、4G Cat.1、ESP32-S3-WROOM-1U 等器件，组成一块 6 层、72.0 × 36.1 mm 的 9 轴高精度定位终端板。
 
 | 功能 | 器件 | 关键参数 |
 |---|---|---|
-| 高精度定位 | 亿佰特 **E108-GN07IS**（U5，24P） | 双频多模 GNSS（BDS / GPS / GLONASS / Galileo / QZSS / SBAS）；标称定位精度 **0.5 m**；内置 IMU 组合导航；支持 AGPS（首次定位 1.5 s）、冷启动 28 s、热启动 1.0 s；1PPS 输出 |
+| **高精度定位（核心）** | 亿佰特 **E108-GN07IS**（U5，24P） | 双频多模 GNSS（BDS / GPS / GLONASS / Galileo / QZSS / SBAS）；标称定位精度 **0.5 m**；内置 IMU 组合导航；支持 AGPS（首次定位 1.5 s）、冷启动 28 s、热启动 1.0 s；1PPS 输出 |
 | 六轴 IMU（陀螺仪 + 加速度计） | ST **LSM6DSV16X**（U12） | 三轴陀螺仪 + 三轴加速度计，高精度低噪声 MEMS IMU，可用于姿态解算与 GNSS/INS 融合 |
 | 三轴磁力计 | **MMC5983MA**（U13） | 18-bit 分辨率，与 IMU 组成 9 轴 AHRS / 电子罗盘 |
 | 4G 蜂窝 | 中移 OneMO **ML307C-DC-CN**（U8，LCC 109 脚） | LTE Cat.1 模组，外接 SIM 卡座 |
