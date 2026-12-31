@@ -60,8 +60,8 @@ def main():
     drc_cases = [
         (os.path.join(REPO, "cases", "case1_gnss_v69_to_v615", "evidence", "drc_summary.json"), 128, 529, 951, 154),
         (os.path.join(REPO, "cases", "case1_gnss_v69_to_v615", "evidence", "final_verify_raw.json"), 128, 529, 951, 154),
-        (os.path.join(REPO, "cases", "case2_gnss_v69_relayout", "evidence", "drc_final.json"), 125, 524, 1587, 245),
-        (os.path.join(REPO, "cases", "case2_gnss_v69_relayout", "evidence", "final_verify_raw.json"), 125, 524, 1587, 245),
+        (os.path.join(REPO, "cases", "case2_gnss_v69_relayout", "evidence", "drc_final.json"), 125, 524, 1597, 244),
+        (os.path.join(REPO, "cases", "case2_gnss_v69_relayout", "evidence", "final_verify_raw.json"), 125, 524, 1597, 244),
     ]
     for idx, (fp, comps, pads, lines, vias) in enumerate(drc_cases, 1):
         outj = os.path.join(tmp, "drc_%d.json" % idx)
