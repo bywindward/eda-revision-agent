@@ -86,7 +86,7 @@ python cases/case3_verify_cli/run_case.py     # 7 项全过（含 2 个注入缺
 |---|---|---|
 | 尺寸（OUTLINE） | 36.1 × 80.3 mm | **74.0 × 36.1 mm**（R4 终态；横卧，为 U1/U8 间放 SIM 座加宽 2 mm） |
 | 器件 / 焊盘 | 128 件 / 529 焊盘 | **125 件 / 524 焊盘** |
-| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1555 段 / 243 孔 / 4 块**（R4 终态） |
+| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1587 段 / 245 孔 / 4 块**（R4 终态） |
 | 网络 | 83 网 | **80 网**（Protel2 原理图↔PCB 392 脚逐脚 0 差异） |
 | DRC（重开复验） | total 0 | **total 0**：间距 0 / 未连接 0（规则 0.1 mm） |
 | 成品工程 | — | [`cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3`](cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3) |
