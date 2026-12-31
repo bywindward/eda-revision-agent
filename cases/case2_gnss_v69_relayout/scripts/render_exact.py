@@ -10,7 +10,7 @@ PCB = os.path.join(HERE, 'WORK_RELAYOUT', 'pcb', 'pcb1.epcb2')
 MIL = 39.3701
 SCALE = 34          # px / mm
 OX, OY = 90, 130    # 板 u=0,v=0 对应画布像素
-BL, BW = 72.0, 36.10    # T12: OUTLINE 层板框 = 多段线 72.0 x 36.1（旧的 84.1 残余线已删）
+BL, BW = 74.0, 36.10    # R4: 横卧板框 74.0 x 36.1（为 SIM 座在 U1/U8 之间让位加宽 2mm）
 DESIGN_L = 72.0         # 铺铜/布线设计区
 
 dec = json.JSONDecoder()

@@ -199,3 +199,28 @@ SW1 朝向结论（本轮早先）：rot 270（拨柄朝板内，与 EDA/3D 一�
 - 原图文件：[`evidence/pcb_3d_front.png`](evidence/pcb_3d_front.png)（2044×949）、[`evidence/pcb_3d_back.png`](evidence/pcb_3d_back.png)（1727×806）
 - 采集脚本：[`scripts/capture_3d.js`](scripts/capture_3d.js)（只读；运行方法 `python tools/run_work.py <工程副本> cases/case2_gnss_v69_relayout/scripts/capture_3d.js out.json`，解码 `value` 里的 `front/back.b64` 即得 PNG；换板需改文件顶部相机中心 `C`）
 - 说明：3D 预览只影响展示，不参与 DRC；DRC 0 / 网表 0 差仍以 `evidence/drc_final.json`、`evidence/netlist_compare.json` 为准。
+
+---
+
+## 14. 2026-12-31 · R4 整版重排终态（74.0×36.1，DRC 0，网表 0 差）
+
+用户对 R3c 布局提出整版重排要求（GNSS 左上、4G 右上、SIM 座放 4G 旁、J1/J6/U4/F1 贴底边、电源簇 B 面左中重排、传感器 B 面左上安静区），R4 在 `WORK_R4` 隔离副本中完成并整体替换 R3c 为新的打样版：
+
+| 项目 | R3c（旧） | **R4 终态** |
+|---|---|---|
+| 尺寸 OUTLINE | 72.0 × 36.1 mm | **74.0 × 36.1 mm**（+2 mm，为 U1 与 U8 间放 SIM 座让位） |
+| 器件 / 焊盘 | 125 / 524 | **125 / 524** |
+| 走线 / 过孔 / 铺铜 | 1684 / 261 / 4 | **1555 / 243 / 4** |
+| 网络 | 80 网 392 脚 | **80 网 392 脚，Protel2 逐脚 0 差** |
+| DRC（重开复验） | total 0 | **total 0**（间距 0 / 未连接 0 / 其它 0） |
+| 位号丝印角度 | 125/125 对齐 | **125/125 对齐**（`r4_align_designators.js`） |
+
+**主要改动**：GNSS U5→左上 (10.45, 9.5) rot270、J2 左上角、C13/C14/L1 贴左侧；4G U8→右上 (62.5, 9.7) rot270（天线脚 U8.35 落 (69.75, 3.1)，J4 右上缘、C24/R45/R46 右侧）；SIM J3→(48.5, 10.9) rot90 夹在 U1 与 U8 之间；J1 贴底边 (36, 31.35)、J6 底边左 (17.5, 34.8)、U4 (43.5, 32)、F1 (42.3, 32.2)；电源簇 B 面左中重排（U3/L2/C19-21/C1/C5/C34/R7/C2/C33/C29/R6/C4/R5）；U13/C37/C38 与 U12/C35/C36 移 B 面左上安静区；R19/R20/C17/R51/R52 顶条、R10/C8 走廊、R11/R33/C22/R26 就近。**U7 因旧位 (52,8) 与新 J3 定位孔 (52.84,6.74) 冲突，移至 (51, 8.75)**。
+
+**过程与关键坑**：
+1. 清空旧铜后用 Freerouting 2.6.0 全板重布（`r4.dsn` 74 mm 边界 + 8 个新定位孔，4 轮 → `r4.ses`，57 未布/0 违规）；
+2. 自写栅格 A*（`r4_router.py`，0.25 mm/6 层，支持线宽、多边形焊盘 bbox、J1 4 个槽孔矩形）批量补 29 条 NC 网络（660+59 条线、70+4 孔）；
+3. **遇到并修掉的真实缺陷**：J3 定位孔与 U7.4 焊盘重叠（旧摆位校验只查焊盘不查槽孔）→ 移 U7 并重布其 5 条网；U3.15 多边形散热焊盘被 FR 短距擦边 → 加 bbox 障碍重布 VSYS/SW_L2；PWR_EN 穿 SW1 槽、SIM_CLK/VUSB 穿 J3 孔、GND 走 J1 槽边 → 删除重布；重复/相邻过孔（VUSB/CHRG/3V3/USB_DP）合并；层 18 走线切 3V3 平面导致 2 个孤岛 → R11.1→R52.1、U11.12→C25.1 重连；
+4. 最终重开复验：**DRC total 0**（`evidence/drc_final.json`）、Protel2 网表 0 差（`evidence/netlist_compare.json`）、125/125 位号角度对齐；`evidence/render_exact_*.png` 与 `evidence/pcb_3d_{front,back}.png` 已按 R4 重出。
+
+**已知遗留（非 DRC 项）**：LED4/C39 供电仍为 3V3（WS2812B-2020 标称 3.5–5.5 V，3.3 V 可用但偏暗，建议后续改 VSYS）；4G_BOOT/RESET 未引到 ESP32 烧录桥；ML307C RESET/BOOT 上拉域、GPIO3 下拉、LED 限流/背光电阻、D1→SS34、U9 VCCA 100nF 等待后续原理图/BOM 确认；未打样/未上电实测。

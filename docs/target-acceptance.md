@@ -17,7 +17,7 @@
 | B1 | 原理图支持删除器件、新增器件（从立创库搜索选型） | Case 1 运行前后网表对比 | `cases/case1_gnss_v69_to_v615/evidence/bom_changes.md`、`netlist_compare.json` | ✅ |
 | B2 | 原理图支持改网络（导线 net 属性）且无旧网络残留 | Case 1 网表逐脚比对 | `netlist_compare.json`（83 网，0 处意外差异） | ✅ |
 | B3 | PCB 支持器件删/增/挪位/旋转/换层 | Case 1 坐标与层核对；Case 2 横卧重排 + T12（U1 转 180°、TP/LED/U12/U13 挪位、板框 84.1→72.0） | Case 1 README；`cases/case2_gnss_v69_relayout/README.md` + `evidence/edits/`；成品工程 `project/` | ✅ |
-| B4 | PCB 走线/过孔/铺铜同步更新，重灌铺铜完成 | Case 1 DRC 与铺铜统计；Case 2 Freerouting+A* 重布后 DRC 与铺铜统计 | `case1 .../drc_summary.json`（951 线 / 154 孔 / DRC 0）；`case2 .../evidence/drc_final.json`（1684 线 / 261 孔 / 4 铺铜 / DRC 0，R3c 终态） | ✅ |
+| B4 | PCB 走线/过孔/铺铜同步更新，重灌铺铜完成 | Case 1 DRC 与铺铜统计；Case 2 Freerouting+A* 重布后 DRC 与铺铜统计 | `case1 .../drc_summary.json`（951 线 / 154 孔 / DRC 0）；`case2 .../evidence/drc_final.json`（1555 线 / 243 孔 / 4 铺铜 / DRC 0，R4 终态） | ✅ |
 | B5 | 输出改版记录（改了什么、依据、验证结果） | 查看生成的报告文件 | `cases/case1_gnss_v69_to_v615/README.md`、`cases/case2_gnss_v69_relayout/README.md` + 各自 `evidence/` | ✅ |
 
 ## 三、EDA 接入验收项

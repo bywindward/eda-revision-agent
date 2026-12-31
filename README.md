@@ -15,7 +15,7 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 
 ### 硬件有多能打？GNSS Board V69 亮点速览
 
-这不是一块普通开发板，而是一块 **6 层、72.0 × 36.1 mm、可打样量产的 9 轴高精度定位终端板**（以下全部是 Case 1 / Case 2 真实工程里的器件）：
+这不是一块普通开发板，而是一块 **6 层、74.0 × 36.1 mm、可打样量产的 9 轴高精度定位终端板**（以下全部是 Case 1 / Case 2 真实工程里的器件）：
 
 | 模块 | 器件 | 亮点 |
 |---|---|---|
@@ -84,9 +84,9 @@ python cases/case3_verify_cli/run_case.py     # 7 项全过（含 2 个注入缺
 
 | 项目 | 改前（V69 竖版基线） | 改后（Case 2 终态） |
 |---|---|---|
-| 尺寸（OUTLINE） | 36.1 × 80.3 mm | **72.0 × 36.1 mm**（横卧；OUTLINE 多段线，清掉旧 84.1 mm 残线） |
+| 尺寸（OUTLINE） | 36.1 × 80.3 mm | **74.0 × 36.1 mm**（R4 终态；横卧，为 U1/U8 间放 SIM 座加宽 2 mm） |
 | 器件 / 焊盘 | 128 件 / 529 焊盘 | **125 件 / 524 焊盘** |
-| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1684 段 / 261 孔 / 4 块**（R3c 终态） |
+| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1555 段 / 243 孔 / 4 块**（R4 终态） |
 | 网络 | 83 网 | **80 网**（Protel2 原理图↔PCB 392 脚逐脚 0 差异） |
 | DRC（重开复验） | total 0 | **total 0**：间距 0 / 未连接 0（规则 0.1 mm） |
 | 成品工程 | — | [`cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3`](cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3) |
@@ -196,7 +196,7 @@ python tools/run_work.py \
 | 编号 | 案例 | 验证点 | 状态 |
 |---|---|---|---|
 | Case 1 | 原生 V69 → V6.15(13P)：换器件 + 布局/走线回填 + 网表/DRC | 网表 83 网一致、DRC total 0 | ✅ 已实测（2026-12-25） |
-| Case 2 | 同一板横卧重排（72×36.1）+ T12 布局/旋转/丝印/传感器修正 + Freerouting+A* 重布 + DRC 0 | 尺寸/旋转/位号角度正确，网表 80 网 0 差，DRC total 0 | ✅ 已实测（2026-12-27） |
+| Case 2 | 同一板横卧重排（72→74×36.1，R3c→R4 整版重排）+ Freerouting+A* 重布 + DRC 0 | 尺寸/旋转/位号角度正确，网表 80 网 392 脚 0 差，DRC total 0 | ✅ 已实测（2026-12-31 R4 终态） |
 | Case 3 | 一键网表比对 + DRC 报告 CLI（`tools/verify_revision.py`）：Protel2 逐脚比对 + 多种 DRC JSON 归一化 | Case 2 真网表 80 网/392 脚 0 差；注入缺陷（删 J5-2）能检出；Case 1/2 DRC 报告 total 0 | ✅ 已实测（2026-12-30） |
 
 验证对象：在研 6 层 GNSS 追踪板（本仓库公开其设计快照；**尚未打样/上电实测**）。
