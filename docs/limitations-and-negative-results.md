@@ -7,7 +7,7 @@
 | 层级 | 内容 | 证据 | 能说明什么 / 不能说明什么 |
 |---|---|---|---|
 | 离线确定性校验 | Case 3 `tools/verify_revision.py`（`netlist-diff` / `drc-report`） | `cases/case3_verify_cli/run_case.py`（7 项全过，含 2 个负对照）；GitHub Actions `.github/workflows/ci.yml` 自动跑 | 工具本身对 Protel2 网表/DRC JSON 的解析、比对、退出码正确；**不需要 EDA** |
-| 真实 EDA 闭环（只读复验） | 无头打开 Case 1/2 成品工程跑 `pcb_Drc.checkDetailed()`、导网表 | `cases/case1.../evidence/`、`cases/case2.../evidence/`（重开 DRC total 0、网表 80 网 392 脚 0 差） | 工程在当时本机 LCEDA Pro 4.1.128 下重开复验通过 |
+| 真实 EDA 闭环（只读复验） | 无头打开 Case 1/2 成品工程跑 `pcb_Drc.checkDetailed()`、导网表 | `cases/case1.../evidence/`、`cases/case2.../evidence/`（重开 DRC total 0、网表 80 网 382 脚 0 差） | 工程在当时本机 LCEDA Pro 4.1.128 下重开复验通过 |
 | 真实改版过程 | Case 1 换件回填；Case 2 横卧重排 + T12/R2/R3 优化 | 各案例 `README.md`、`scripts/`、`evidence/` | 这套工作流+脚本在**这一块 6 层板**上真实走通；不等于任意工程一键可用 |
 | 多宿主协同 | 3 个宿主（WorkBuddy / DeepSeek Harness / 千问办公）接力（同一模型 DeepSeek-V4.1-Flash） | `docs/model-compatibility.md` 第二节 | 证明交付形态可跨宿主按文件协议交接；**不是**多厂商横向基准 |
 | **未验证** | 打样/贴片/上电实测、SI/PI/热仿真、任意板型泛化、多厂商同任务基准、Gerber 与原生工程逐层一致性自动闸门 | — | 提交材料里不得写“已实测可用/已打样通过” |
@@ -18,7 +18,7 @@
 
 | 编号 | 负对照 | 注入的错 | 期望行为 | 实测结果 |
 |---|---|---|---|---|
-| N1 | `cases/case3_verify_cli/inputs/case2_pcb_mutated_missing_J5-2.protel.txt` | 从 PCB 网表 `SD_CS` 网络删掉 `J5-2` | `netlist-diff` exit 1，并定位到 `SD_CS` 差 `J5-2` | ✅ 命中：pins 392 vs 391，`net_pin_diffs=[{net:"SD_CS", only_sch:["J5-2"], only_pcb:[]}]` |
+| N1 | `cases/case3_verify_cli/inputs/case2_pcb_mutated_missing_J5-2.protel.txt` | 从 PCB 网表 `SD_CS` 网络删掉 `J5-2` | `netlist-diff` exit 1，并定位到 `SD_CS` 差 `J5-2` | ✅ 命中：pins 382 vs 381，`net_pin_diffs=[{net:"SD_CS", only_sch:["J5-2"], only_pcb:[]}]` |
 | N2 | `cases/case3_verify_cli/inputs/drc_mutated_one_violation.json` | 注入 1 条 `Safe Spacing / copperThickness1oz` 违规 | `drc-report` exit 1，`total=1` 并按类别列出 | ✅ 命中：`total=1`，`by={"Safe Spacing / copperThickness1oz": 1}` |
 
 CI 每次 push 都会重跑 N1/N2；若校验器退化成“永远 PASS”，CI 会变红。

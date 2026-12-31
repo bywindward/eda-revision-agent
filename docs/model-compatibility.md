@@ -18,7 +18,7 @@ python tools/run_work.py \
 ```
 
 判定标准：输出 JSON 中 `drc.total == 0`，且 `comps=128, pads=529, lines=951, vias=154, pours=4`。
-Case 2 / Case 3 另有独立离线校验：`python cases/case3_verify_cli/run_case.py`（网表 80 网 392 脚 0 差、DRC total 0 报告）。
+Case 2 / Case 3 另有独立离线校验：`python cases/case3_verify_cli/run_case.py`（网表 80 网 382 脚 0 差、DRC total 0 报告）。
 
 ## 二、真实多 Agent / 多平台协同开发记录（同一模型、3 个宿主；不是横向基准）
 

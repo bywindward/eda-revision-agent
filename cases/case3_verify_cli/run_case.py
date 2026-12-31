@@ -36,9 +36,9 @@ def main():
                       "--json", out1])
     r1 = json.load(open(out1, encoding="utf-8"))
     c1 = (rc == 0 and r1["same"] and r1["sch_nets"] == 80 and r1["pcb_nets"] == 80
-          and r1["sch_total_pins"] == 392 and r1["pcb_total_pins"] == 392
+          and r1["sch_total_pins"] == 382 and r1["pcb_total_pins"] == 382
           and not r1["net_pin_diffs"])
-    print("[%s] T1 real Case2 sch vs pcb -> PASS (80 nets / 392 pins / 0 diff), exit=%d"
+    print("[%s] T1 real Case2 sch vs pcb -> PASS (80 nets / 382 pins / 0 diff), exit=%d"
           % ("PASS" if c1 else "FAIL", rc))
     ok &= c1
 
@@ -51,7 +51,7 @@ def main():
     r2 = json.load(open(out2, encoding="utf-8"))
     hit = any(d["net"] == "SD_CS" and d["only_sch"] == ["J5-2"] and not d["only_pcb"]
               for d in r2["net_pin_diffs"])
-    c2 = (rc == 1 and not r2["same"] and r2["pcb_total_pins"] == 391 and hit)
+    c2 = (rc == 1 and not r2["same"] and r2["pcb_total_pins"] == 381 and hit)
     print("[%s] T2 injected defect (J5-2 removed from SD_CS) -> FAIL expected, detected: %s, exit=%d"
           % ("PASS" if c2 else "FAIL", r2["net_pin_diffs"], rc))
     ok &= c2
@@ -60,8 +60,8 @@ def main():
     drc_cases = [
         (os.path.join(REPO, "cases", "case1_gnss_v69_to_v615", "evidence", "drc_summary.json"), 128, 529, 951, 154),
         (os.path.join(REPO, "cases", "case1_gnss_v69_to_v615", "evidence", "final_verify_raw.json"), 128, 529, 951, 154),
-        (os.path.join(REPO, "cases", "case2_gnss_v69_relayout", "evidence", "drc_final.json"), 125, 524, 1597, 244),
-        (os.path.join(REPO, "cases", "case2_gnss_v69_relayout", "evidence", "final_verify_raw.json"), 125, 524, 1597, 244),
+        (os.path.join(REPO, "cases", "case2_gnss_v69_relayout", "evidence", "drc_final.json"), 115, 514, 1265, 245),
+        (os.path.join(REPO, "cases", "case2_gnss_v69_relayout", "evidence", "final_verify_raw.json"), 115, 514, 1265, 245),
     ]
     for idx, (fp, comps, pads, lines, vias) in enumerate(drc_cases, 1):
         outj = os.path.join(tmp, "drc_%d.json" % idx)

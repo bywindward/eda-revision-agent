@@ -7655,546 +7655,6 @@ SMD-SW_4P-L5.1-W5.1-H3.5-LS6.4-P3.70
 ]
 [
 DESIGNATOR
-TP10
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP10
-Symbol
-PG-F13653-0103T
-Unique ID
-gge124
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP8
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP8
-Symbol
-PG-F13653-0103T
-Unique ID
-gge122
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP9
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP9
-Symbol
-PG-F13653-0103T
-Unique ID
-gge123
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP7
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP7
-Symbol
-PG-F13653-0103T
-Unique ID
-gge119
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP6
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP6
-Symbol
-PG-F13653-0103T
-Unique ID
-gge118
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP2
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP2
-Symbol
-PG-F13653-0103T
-Unique ID
-gge115
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP5
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP5
-Symbol
-PG-F13653-0103T
-Unique ID
-gge121
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP3
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP3
-Symbol
-PG-F13653-0103T
-Unique ID
-gge116
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP1
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP1
-Symbol
-PG-F13653-0103T
-Unique ID
-gge120
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
-TP4
-FOOTPRINT
-TESTPOINT-SMD_PG-F13653-0103T
-PARTTYPE
-PG-F13653-0103T
-DESCRIPTION
-
-Component Kind
-Standard
-Add into BOM
-yes
-Convert to PCB
-yes
-Device
-PG-F13653-0103T
-PCB Layer
-Default
-Name
-PG-F13653-0103T
-Designator
-TP4
-Symbol
-PG-F13653-0103T
-Unique ID
-gge117
-Reuse Block
-
-Group ID
-
-Channel ID
-
-Manufacturer
-
-Manufacturer Part
-PG-F13653-0103T
-Supplier
-LCSC
-Supplier Part
-C9900291780
-LCSC Part Name
-PG-F13653-0103T
-Supplier Footprint
-SMD
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Description
-
-
-*
-]
-[
-DESIGNATOR
 BT1
 FOOTPRINT
 SMD-1_L2.0-W1.25-C172771
@@ -8693,7 +8153,6 @@ SW3-3 TS-1140SP-4x4x1.7H-180-3 Passive
 SW3-1 TS-1140SP-4x4x1.7H-180-1 Passive 
 SW4-3 TS-1140SP-4x4x1.7H-180-3 Passive 
 SW4-1 TS-1140SP-4x4x1.7H-180-1 Passive 
-TP7-1 PG-F13653-0103T-1 Passive 
 BT2-1 RCTCTE-1 Passive 
 LED4-2 WS2812B-2020-V6-GND Passive 
 J5-6 SH-TF-01A-VSS Passive 
@@ -8772,7 +8231,6 @@ EN
 U1-3 ESP32-S3-WROOM-1U-N16R8-EN Passive 
 R10-2 0402WGF1002TCE-2 Input   
 C8-1 CL10B105KO8NNNC-1 Input   
-TP1-1 PG-F13653-0103T-1 Passive 
 )
 (
 3V3 
@@ -8817,7 +8275,6 @@ C36-1 CL05B104KO5NNNC-1 Passive
 C38-1 CL05B104KO5NNNC-1 Passive 
 R51-1 0402WGF4701TCE-1 Input   
 R52-1 0402WGF4701TCE-1 Input   
-TP6-1 PG-F13653-0103T-1 Passive 
 LED4-4 WS2812B-2020-V6-VDD Passive 
 J5-4 SH-TF-01A-VDD Passive 
 C39-1 MC0402A104K160N5RH-1 Passive 
@@ -8883,7 +8340,6 @@ R52-2 0402WGF4701TCE-2 Input
 IO0 
 U1-27 ESP32-S3-WROOM-1U-N16R8-IO0 Passive 
 R11-2 0402WGF1002TCE-2 Input   
-TP5-1 PG-F13653-0103T-1 Passive 
 )
 (
 LCD_DC 
@@ -8943,7 +8399,6 @@ R45-1 0402WGF1002TCE-1 Input
 R46-1 0402WGF1002TCE-1 Input   
 C18-1 GRM31CR60J107ME39L-1 Passive 
 Q1-2 AO3401A-S Passive 
-TP3-1 PG-F13653-0103T-1 Passive 
 )
 (
 4G_ANT 
@@ -8984,17 +8439,14 @@ R48-1 0402WGF1002TCE-1 Input
 (
 USB_MOD_DM 
 U8-60 ML307C-DC-CN-USB_DM Passive 
-TP9-1 PG-F13653-0103T-1 Passive 
 )
 (
 USB_MOD_DP 
 U8-59 ML307C-DC-CN-USB_DP Passive 
-TP8-1 PG-F13653-0103T-1 Passive 
 )
 (
 USB_MOD_VBUS 
 U8-61 ML307C-DC-CN-USB_VBUS Passive 
-TP10-1 PG-F13653-0103T-1 Passive 
 )
 (
 SIM_CLK 
@@ -9097,7 +8549,6 @@ U7-3 TP4057-BAT Passive
 R19-2 0402WGF1003TCE-2 Input   
 C31-1 CL10B105KO8NNNC-1 Input   
 Q1-3 AO3401A-D Passive 
-TP4-1 PG-F13653-0103T-1 Passive 
 BT1-1 RCTCTE-1 Passive 
 )
 (
@@ -9134,7 +8585,6 @@ VBUS
 J1-B4A9 TYPEC-304-BCP16_C720629-VBUS Passive 
 J1-A4B9 TYPEC-304-BCP16_C720629-VBUS Passive 
 F1-1 1206FA-1.5A-1 Passive 
-TP2-1 PG-F13653-0103T-1 Passive 
 )
 (
 CC1 

@@ -10,8 +10,8 @@ PCB = os.path.join(HERE, 'WORK_RELAYOUT', 'pcb', 'pcb1.epcb2')
 MIL = 39.3701
 SCALE = 34          # px / mm
 OX, OY = 90, 130    # 板 u=0,v=0 对应画布像素
-BL, BW = 74.0, 36.10    # R4: 横卧板框 74.0 x 36.1（为 SIM 座在 U1/U8 之间让位加宽 2mm）
-DESIGN_L = 72.0         # 铺铜/布线设计区
+BL, BW = 72.0, 36.10    # R4: 横卧板框 74.0 x 36.1（为 SIM 座在 U1/U8 之间让位加宽 2mm）
+DESIGN_L = 70.0         # 铺铜/布线设计区
 
 dec = json.JSONDecoder()
 def first(s):
@@ -103,13 +103,25 @@ def decode_path(tok):
         pts.append((x, y))
     return pts
 
-def fp_transform(b, sign):
-    a = math.radians(b['angle'])
-    c, s = math.cos(a), math.sin(a)
+def fp_transform(b, layer=None):
+    """按 EDA 实板约定把封装本地坐标 (mil) 映到 (u,v) mm。
+    映射表由全板 115 件实板焊盘反查验证（F/B × 0/90/180/270 全部 0 误差）。"""
+    cx, cv = eda_to_uv(b['x'], b['y'])
+    th = int(round(b.get('angle', 0))) % 360
+    lay = b.get('layerId', 1) if layer is None else layer
     def tr(lx, ly):
-        X = b['x'] + lx * c + sign * ly * s
-        Y = b['y'] - sign * lx * s + ly * c
-        return eda_to_uv(X, Y)
+        x = lx / MIL; y = ly / MIL
+        if lay == 2:
+            if th == 0:   du, dv = y, -x
+            elif th == 90: du, dv = -x, -y
+            elif th == 180: du, dv = -y, x
+            else:          du, dv = x, y
+        else:
+            if th == 0:    du, dv = -y, -x
+            elif th == 90: du, dv = -x, y
+            elif th == 180: du, dv = y, x
+            else:          du, dv = x, -y
+        return (cx + du, cv + dv)
     return tr
 
 # 按铜几何校验每个器件的镜像符号
@@ -186,7 +198,7 @@ for cu, b in comps.items():
     fp = footprints.get(attrs.get(cu, {}).get('Footprint'))
     if not fp or not ref:
         continue
-    tr = fp_transform(b, comp_sign[cu])
+    tr = fp_transform(b, b.get('layerId'))
     for (t, i), p in fp.items():
         if not p:
             continue
@@ -401,7 +413,7 @@ def draw_face(face, title, fname):
     d.text((OX, 24), title, font=F_TITLE, fill=(240, 245, 250))
     d.text((OX, 62), '精确来源：pcb1.epcb2 落盘态（POURED 铺铜 + LINE + VIA + PAD + 封装丝印 + OUTLINE 多段线；位号按 ATTR.angle 旋转）',
            font=F_SUB, fill=(175, 205, 230))
-    d.text((OX, 88), '板框 %.2f x %.2f mm（OUTLINE 多段线）| 125 件 / 524 焊盘 / %d 线 / %d 孔 / %d 铺铜 | 位号角度=器件角度（125/125）'
+    d.text((OX, 88), '板框 %.2f x %.2f mm（OUTLINE 多段线）| 115 件 / 514 焊盘 / %d 线 / %d 孔 / %d 铺铜 | 位号角度=器件角度（115/115）'
            % (u1 - u0, v1 - v0, len([b for b in lines if b.get('netName')]), len(vias), len(pours)), font=F_SUB, fill=(235, 185, 120))
     d.text((OX, H - 72), 'F=模组面（4G 左 / ESP32 中 / GNSS 右）   B=屏幕面（13P 屏 + 三键水平平行 + LED1~4 同面）',
            font=F_SUB, fill=(205, 220, 235))
