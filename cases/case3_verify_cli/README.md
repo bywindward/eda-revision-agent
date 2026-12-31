@@ -38,8 +38,8 @@ python cases/case3_verify_cli/run_case.py
 | T2 | 注入缺陷：删掉 SD_CS 的 J5-2 | 检出差异，exit 1 | `net_pin_diffs=[{net:"SD_CS", only_sch:["J5-2"], only_pcb:[]}]`，pins 392 vs 391，exit 1 | ✅ |
 | T3.1 | `drc-report` Case 1 `drc_summary.json` | total 0，128/529/951/154/4 | 一致，exit 0 | ✅ |
 | T3.2 | `drc-report` Case 1 `final_verify_raw.json` | total 0，128/529/951/154/4 | 一致，exit 0 | ✅ |
-| T3.3 | `drc-report` Case 2 `drc_final.json` | total 0，125/524/1684/261/4 | 一致，exit 0 | ✅ |
-| T3.4 | `drc-report` Case 2 `final_verify_raw.json` | total 0，125/524/1684/261/4 | 一致，exit 0 | ✅ |
+| T3.3 | `drc-report` Case 2 `drc_final.json` | total 0，125/524/1555/243/4 | 一致，exit 0 | ✅ |
+| T3.4 | `drc-report` Case 2 `final_verify_raw.json` | total 0，125/524/1555/243/4 | 一致，exit 0 | ✅ |
 | T4 | 负对照：`drc_mutated_one_violation.json`（注入 1 条间距违规） | `drc-report` 报 FAIL，total 1，exit 1 | `passed=false, total=1, by={"Safe Spacing / copperThickness1oz":1}`，exit 1 | ✅ |
 
 自测输出：
@@ -48,8 +48,8 @@ python cases/case3_verify_cli/run_case.py
 [PASS] T2 injected defect (J5-2 removed from SD_CS) -> FAIL expected, detected: [{'net': 'SD_CS', 'only_sch': ['J5-2'], 'only_pcb': []}], exit=1
 [PASS] T3.1 drc-report cases\case1_gnss_v69_to_v615\evidence\drc_summary.json -> PASS (comps=128 pads=529 lines=951 vias=154 total=0), exit=0
 [PASS] T3.2 drc-report cases\case1_gnss_v69_to_v615\evidence\final_verify_raw.json -> PASS (comps=128 pads=529 lines=951 vias=154 total=0), exit=0
-[PASS] T3.3 drc-report cases\case2_gnss_v69_relayout\evidence\drc_final.json -> PASS (comps=125 pads=524 lines=1684 vias=261 total=0), exit=0
-[PASS] T3.4 drc-report cases\case2_gnss_v69_relayout\evidence\final_verify_raw.json -> PASS (comps=125 pads=524 lines=1684 vias=261 total=0), exit=0
+[PASS] T3.3 drc-report cases\case2_gnss_v69_relayout\evidence\drc_final.json -> PASS (comps=125 pads=524 lines=1555 vias=243 total=0), exit=0
+[PASS] T3.4 drc-report cases\case2_gnss_v69_relayout\evidence\final_verify_raw.json -> PASS (comps=125 pads=524 lines=1555 vias=243 total=0), exit=0
 [PASS] T4 negative control: injected 1 DRC violation -> FAIL expected (total=1, by={'Safe Spacing / copperThickness1oz': 1}), exit=1
 RESULT: ALL PASS
 ```
