@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/bywindward/eda-revision-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/bywindward/eda-revision-agent/actions/workflows/ci.yml)
 
+> **让 AI Agent 亲手操刀一块 6 层高精度定位板：双频多模 GNSS（0.5 m 级精度）＋ 高精度六轴陀螺仪 IMU ＋ 三轴磁力计 ＋ 4G Cat.1 ＋ WiFi/BLE ＋ 彩屏——从改版、横卧重排、布线到 DRC 0、网表逐脚 0 差，每一步都留证可查。**
+
 **AI-driven incremental revision for EasyEDA Pro / JLCEDA Pro (嘉立创EDA专业版) projects**
 Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 
@@ -10,6 +12,20 @@ Schematic → PCB revision via `lceda-pro` CLI, with netlist & DRC verification.
 > 作者：**by Windward**（by 风而上）
 > 状态：**真实案例已跑通 3 个（Case 1 · DRC 0；Case 2 · 横卧重排 + T12/R2/R3 布局优化 · DRC 0；Case 3 · 网表比对 + DRC 报告 CLI）**；已提供通用 Agent Skill（根目录 `SKILL.md`）
 > 真实多 Agent 协同：**AI-A（WorkBuddy）＋ AI-B（DeepSeek Harness）＋ AIC（千问办公）**，同一模型 DeepSeek-V4.1-Flash、3 个不同宿主/平台接力完成本工程（见 §8）
+
+### 硬件有多能打？GNSS Board V69 亮点速览
+
+这不是一块普通开发板，而是一块 **6 层、72.0 × 36.1 mm、可打样量产的 9 轴高精度定位终端板**（以下全部是 Case 1 / Case 2 真实工程里的器件）：
+
+| 模块 | 器件 | 亮点 |
+|---|---|---|
+| 高精度定位 | 亿佰特 **E108-GN07IS**（U5，24P 贴片） | **双频多模 GNSS**：BDS / GPS / GLONASS / Galileo / QZSS / SBAS；**标称定位精度 0.5 m**；内置 **IMU 组合导航**（惯性导航辅助）；支持 **AGPS**（AGPS 首次定位 1.5 s、冷启动 28 s、热启动 1.0 s）；1PPS 秒脉冲输出 |
+| 六轴 IMU（陀螺仪 + 加速度计） | ST **LSM6DSV16X**（U12） | 高精度、低噪声 6 轴 MEMS IMU：三轴陀螺仪 + 三轴加速度计，姿态解算 / 运动追踪 / GNSS-INS 融合的核心 |
+| 三轴磁力计 | **MMC5983MA**（U13） | 18-bit 高分辨率磁场测量，与 IMU 组成 **9 轴 AHRS / 电子罗盘** |
+| 4G 蜂窝通信 | 中移 OneMO **ML307C-DC-CN**（U8，LCC 109 脚） | LTE Cat.1 蜂窝模组（3.4–4.5 V），外接 SIM 卡座，数据回传 / 远程管理 |
+| 主控 | **ESP32-S3-WROOM-1U-N16R8**（U1） | 双核 240 MHz，WiFi 2.4 G + BLE 5，16 MB Flash + 8 MB PSRAM，外置天线座（WROOM-1U） |
+| 显示 | 0.96 英寸 13P 裸屏 **ST7735S**（U11） | SPI 彩屏，装在 B 面（屏幕面） |
+| 存储 / 交互 | TF 卡座 J5（SH-TF-01A）、USB Type-C、TP4057 锂电充电、电池座 U4、3 个按键、4 路 LED（含 WS2812B-2020 RGB）、10 个测试点 | 6 层板 / 4 块铺铜 / 80 个网络 / 392 个网表引脚，0.1 mm DRC 全过 |
 
 ### 30 秒快速验证（不需要嘉立创EDA、不需要 API Key）
 
