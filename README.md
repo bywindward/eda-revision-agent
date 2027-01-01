@@ -2,19 +2,19 @@
 
 [![CI](https://github.com/bywindward/eda-revision-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/bywindward/eda-revision-agent/actions/workflows/ci.yml)
 
-> **一块以高精度 GNSS 模块为核心的真实 6 层定位板 + 让 AI Agent 在嘉立创EDA专业版里完成可验证的改版：原理图改版 → PCB 同步 → 重排重布 → DRC 0 → 网表逐脚 0 差，每一步都有证据可查。**
+> 一块 6 层 GNSS 定位板，以及一套让 AI Agent 在嘉立创EDA专业版里做增量改版的流程。每轮改版的差异、DRC、网表逐脚比对与渲染都有对应文件，命令可重跑。
 
 嘉立创EDA「AI驱动硬件开发工具生态热身赛」参赛项目 · AI Agent 赛道 · `#嘉立创EDA AI生态热身赛`
 
 **EDA Revision Agent** 面向嘉立创EDA专业版（EasyEDA Pro）的 `.eprj3` 工程，基于官方 `lceda-pro` CLI / API 做增量改版（换器件、换屏、挪位、旋转、重排、补线、重灌铺铜），并产出改版差异清单、网表逐脚比对与 DRC 复验结果——每个结论都能对应到工程文件与可重跑的命令。
 
 > 作者：**Windward**（by 风而上） · 通用 Agent Skill 见根目录 [`SKILL.md`](SKILL.md)
-> 进展：Case 1（V69 → V6.15 回填，DRC 0）· Case 2（横卧重排 + T12/R2/R3 布局与布线优化，DRC 0）· Case 3（网表逐脚比对 + DRC 报告 CLI）均已跑通。
+> 进展：Case 1（V69 → V6.15 回填，DRC 0）· Case 2（横卧重排 → R10 终态，DRC 0）· Case 3（网表逐脚比对 + DRC 报告 CLI）均已跑通。
 > 多 Agent 协同：AI-A（WorkBuddy）＋ AI-B（DeepSeek Harness）＋ AIC（千问办公），同一模型 DeepSeek-V4.1-Flash 在 3 个宿主间接力完成本工程（见 §8）。
 
 ## 板载核心：高精度 GNSS 模块 E108-GN07IS
 
-这块板最重要的特点就是 **U5 高精度 GNSS 模块——亿佰特 E108-GN07IS**：双频多模（BDS / GPS / GLONASS / Galileo / QZSS / SBAS），标称定位精度 **0.5 m**，内置 IMU 组合导航，支持 AGPS（首次定位 1.5 s、冷启动 28 s、热启动 1.0 s），带 1PPS 秒脉冲输出。围绕它，板上配置了六轴 IMU、三轴磁力计、4G Cat.1、ESP32-S3-WROOM-1U 等器件，组成一块 6 层、72.0 × 36.1 mm 的 9 轴高精度定位终端板。
+核心器件是 **U5 高精度 GNSS 模块——亿佰特 E108-GN07IS**：双频多模（BDS / GPS / GLONASS / Galileo / QZSS / SBAS），标称定位精度 **0.5 m**，内置 IMU 组合导航，支持 AGPS（首次定位 1.5 s、冷启动 28 s、热启动 1.0 s），带 1PPS 秒脉冲输出。围绕它，板上配置了六轴 IMU、三轴磁力计、4G Cat.1、ESP32-S3-WROOM-1U 等器件，组成一块 6 层、72.0 × 36.1 mm 的 9 轴高精度定位终端板。
 
 | 功能 | 器件 | 关键参数 |
 |---|---|---|
@@ -23,7 +23,7 @@
 | 三轴磁力计 | **MMC5983MA**（U13） | 18-bit 分辨率，与 IMU 组成 9 轴 AHRS / 电子罗盘 |
 | 4G 蜂窝 | 中移 OneMO **ML307C-DC-CN**（U8，LCC 109 脚） | LTE Cat.1 模组，外接 SIM 卡座 |
 | 主控 | **ESP32-S3-WROOM-1U-N16R8**（U1） | 双核 240 MHz，WiFi + BLE 5，16 MB Flash + 8 MB PSRAM |
-| 显示 / 存储 / 交互 | ST7735S 13P 裸屏（U11）、TF 卡座 J5（SH-TF-01A）、USB Type-C、TP4057 锂电充电、电池座 U4、3 个按键、4 路 LED（含 WS2812B-2020）、10 个测试点 | 6 层板 / 4 块铺铜 / 80 个网络 / 392 个网表引脚，0.1 mm 间距 DRC 全过 |
+| 显示 / 存储 / 交互 | ST7735S 13P 裸屏（U11）、TF 卡座 J5（SH-TF-01A）、USB Type-C、TP4057 锂电充电、电池座 U4、3 个按键、4 路 LED（含 WS2812B-2020） | 6 层板 / 4 块铺铜 / 82 个网络 / 390 个网表引脚，0.1 mm 间距 DRC 全过（R10 终态：117 件 / 520 焊盘 / 1362 线 / 265 孔） |
 
 ### 30 秒快速验证（不需要嘉立创EDA、不需要 API Key）
 
