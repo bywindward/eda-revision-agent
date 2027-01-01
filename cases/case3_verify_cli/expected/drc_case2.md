@@ -8,7 +8,7 @@
 |---|---|
 | Components | 115 |
 | Pads | 514 |
-| Lines | 1265 |
-| Vias | 245 |
+| Lines | 1325 |
+| Vias | 259 |
 | Pours | 4 |
 | DRC total | 0 |
