@@ -1,14 +1,14 @@
 {
- "pcb_nets": 82,
- "sch_nets": 82,
- "pcb_comps": 117,
- "sch_comps": 117,
+ "pcb_comps": 143,
+ "sch_comps": 143,
+ "pcb_nets": 98,
+ "sch_nets": 98,
+ "pins_pcb": 469,
+ "pins_sch": 469,
+ "net_pin_diffs": [],
  "only_pcb_nets": [],
  "only_sch_nets": [],
- "only_pcb_comps": [],
- "only_sch_comps": [],
- "net_pin_diffs": [],
- "pcb_pins": 390,
- "sch_pins": 390,
- "equal": true
+ "comps_diff": [],
+ "equal": true,
+ "note": "R11 final: DRC 0 (r11_diag_j.json), PCB=SCH protel2 per-pin equal; 143 comps/98 nets/469 pins; pcb md5 3fbeb2e024aac496dcbe7ef0808ef3f6"
 }
