@@ -242,4 +242,8 @@ python cases/case3_verify_cli/run_case.py     # 7 项全过 → RESULT: ALL PASS
 
 ## 9. 许可
 
-MIT，详见 [LICENSE](LICENSE)。Copyright (c) 2026 by Windward (风而上).
+**Apache License 2.0**，详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。Copyright 2026 Windward (风而上)。
+
+- 可自由使用、修改、分发、商用；须保留版权与许可声明（见 `NOTICE`），修改过的文件须注明已修改；
+- 含明确的专利授权与专利报复条款（比 MIT 多一层保护），与 OSI 开源定义一致，符合本赛事「GitHub 公开仓库」要求；
+- 历史说明：本仓库 2026-12-25 起的最初若干提交按 MIT 发布；自本提交起（含后续版本）改为 Apache-2.0。
