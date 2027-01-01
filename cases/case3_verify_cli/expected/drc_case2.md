@@ -6,9 +6,9 @@
 
 | Metric | Value |
 |---|---|
-| Components | 115 |
-| Pads | 514 |
-| Lines | 1325 |
-| Vias | 259 |
+| Components | 117 |
+| Pads | 520 |
+| Lines | 1362 |
+| Vias | 265 |
 | Pours | 4 |
 | DRC total | 0 |

@@ -8031,6 +8031,174 @@ yes
 
 *
 ]
+[
+DESIGNATOR
+Q8
+FOOTPRINT
+SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR
+PARTTYPE
+2N7002_C8545
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):5Ω@10V;耗散功率(Pd):225mW;阈值电压(Vgs(th)):2.5V;
+Component Kind
+Standard
+Footprint
+SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR
+Designator
+Q8
+LCSC Part Name
+1个N沟道 耐压:60V 电流:115mA
+Supplier Part
+C8545
+Manufacturer
+CJ(江苏长电/长晶)
+Manufacturer Part
+2N7002
+Supplier Footprint
+SOT-23
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/2N7002/9040.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95
+Number
+1个N沟道
+Drain to Source Voltage
+60V
+Current - Continuous Drain(Id)
+115mA
+RDS(on)
+5Ω@10V
+Pd - Power Dissipation
+225mW
+Gate Threshold Voltage (Vgs(th))
+2.5V
+Gate Charge(Qg)
+-
+Input Capacitance(Ciss)
+50pF
+Reverse Transfer Capacitance (Crss@Vds)
+5pF
+Operating Temperature
+-
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+25pF
+Vgs
+±20V
+Name
+2N7002
+Description
+数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):5Ω@10V;耗散功率(Pd):225mW;阈值电压(Vgs(th)):2.5V;
+Unique ID
+gge134
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I178
+Device
+2N7002_C8545
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Q7
+FOOTPRINT
+SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR
+PARTTYPE
+2N7002_C8545
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):5Ω@10V;耗散功率(Pd):225mW;阈值电压(Vgs(th)):2.5V;
+Component Kind
+Standard
+Footprint
+SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR
+Designator
+Q7
+LCSC Part Name
+1个N沟道 耐压:60V 电流:115mA
+Supplier Part
+C8545
+Manufacturer
+CJ(江苏长电/长晶)
+Manufacturer Part
+2N7002
+Supplier Footprint
+SOT-23
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/2N7002/9040.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95
+Number
+1个N沟道
+Drain to Source Voltage
+60V
+Current - Continuous Drain(Id)
+115mA
+RDS(on)
+5Ω@10V
+Pd - Power Dissipation
+225mW
+Gate Threshold Voltage (Vgs(th))
+2.5V
+Gate Charge(Qg)
+-
+Input Capacitance(Ciss)
+50pF
+Reverse Transfer Capacitance (Crss@Vds)
+5pF
+Operating Temperature
+-
+Configuration
+-
+Type
+N沟道
+Output Capacitance(Coss)
+25pF
+Vgs
+±20V
+Name
+2N7002
+Description
+数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):5Ω@10V;耗散功率(Pd):225mW;阈值电压(Vgs(th)):2.5V;
+Unique ID
+gge133
+Reuse Block
+
+Group ID
+
+Channel ID
+$2I177
+Device
+2N7002_C8545
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
 (
 VSYS 
 C1-1 CL10A106KP8NNNC-1 Passive 
@@ -8050,6 +8218,8 @@ U8-43 ML307C-DC-CN-43 Passive
 C18-1 GRM31CR60J107ME39L-1 Passive 
 Q1-2 AO3401A-2 Passive 
 SW1-1 拨键开关MSK-12C02-1 Passive 
+C39-1 MC0402A104K160N5RH-1 Passive 
+LED4-4 WS2812B-2020-V6-4 Passive 
 )
 (
 GND 
@@ -8228,9 +8398,9 @@ R30-1 0402WGF1002TCE-1 Passive
 R31-1 0402WGF1002TCE-1 Passive 
 R38-1 0402WGF1002TCE-1 Passive 
 R40-2 0402WGF1002TCE-2 Passive 
-C39-1 MC0402A104K160N5RH-1 Passive 
 J5-4 SH-TF-01A-4 Passive 
-LED4-4 WS2812B-2020-V6-4 Passive 
+Q8-1 2N7002_C8545-1 Passive 
+Q7-1 2N7002_C8545-1 Passive 
 )
 (
 EN 
@@ -8473,11 +8643,13 @@ R39-2 0402WGF1001TCE-2 Passive
 4G_BOOT 
 R45-2 0402WGF1002TCE-2 Passive 
 U8-82 ML307C-DC-CN-82 Passive 
+Q8-3 2N7002_C8545-3 Passive 
 )
 (
 4G_RESET 
 R46-2 0402WGF1002TCE-2 Passive 
 U8-15 ML307C-DC-CN-15 Passive 
+Q7-3 2N7002_C8545-3 Passive 
 )
 (
 GNSS_TXD_1V8 
@@ -8579,9 +8751,19 @@ U11-3 HS096T01H13-3 Passive
 J5-3 SH-TF-01A-3 Passive 
 )
 (
+4G_RST_ESP 
+U1-33 ESP32-S3-WROOM-1U-N16R8-33 Passive 
+Q7-2 2N7002_C8545-2 Passive 
+)
+(
 LED4_K 
 U1-34 ESP32-S3-WROOM-1U-N16R8-34 Passive 
 LED4-3 WS2812B-2020-V6-3 Passive 
+)
+(
+4G_BOOT_ESP 
+U1-35 ESP32-S3-WROOM-1U-N16R8-35 Passive 
+Q8-2 2N7002_C8545-2 Passive 
 )
 (
 CHRG 

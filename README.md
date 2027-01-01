@@ -83,9 +83,9 @@ python cases/case3_verify_cli/run_case.py     # 7 项全过（含 2 个注入缺
 | 项目 | 改前（V69 竖版基线） | 改后（Case 2 终态） |
 |---|---|---|
 | 尺寸（OUTLINE） | 36.1 × 80.3 mm | **72.0 × 36.1 mm**（R9 终态；横卧；R7 起 TF 卡槽开口朝底边外、SIM 移到 TF 右侧，板长再缩 2 mm） |
-| 器件 / 焊盘 | 128 件 / 529 焊盘 | **115 件 / 514 焊盘**（TP1~10 已全部删除） |
-| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1325 段 / 259 孔 / 4 块**（R9 终态；全板 0 个 90° 拐角） |
-| 网络 | 83 网 | **80 网**（Protel2 原理图↔PCB 382 脚逐脚 0 差异） |
+| 器件 / 焊盘 | 128 件 / 529 焊盘 | **117 件 / 520 焊盘**（TP1~10 已删除，新增 Q7/Q8 两颗 2N7002 电平隔离管） |
+| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1362 段 / 265 孔 / 4 块**（R10 终态；全板 0 个 90° 拐角） |
+| 网络 | 83 网 | **82 网**（Protel2 原理图↔PCB 390 脚逐脚 0 差异） |
 | DRC（重开复验） | total 0 | **total 0**：间距 0 / 未连接 0（规则 0.1 mm） |
 | 成品工程 | — | [`cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3`](cases/case2_gnss_v69_relayout/project/gnss_board_v69.eprj3) |
 | 案例说明与证据 | — | [`cases/case2_gnss_v69_relayout/README.md`](cases/case2_gnss_v69_relayout/README.md) |
@@ -102,7 +102,7 @@ python cases/case3_verify_cli/run_case.py     # 7 项全过（含 2 个注入缺
 
 - 原理换件（LED4→WS2812B-2020-V6、J5→SH-TF-01A、L2→XFL4020-222MEB、+C39 等）后按横卧重排 125 件；再按用户 6 条要求做 T12：U1 原地转 180°（天线端朝外）、TP1~7 移出按键下方到同面空旷区、LED1~4 靠右板边、U12/U13 移到右下安静区（距 L2 由 6.2/9.4 mm → ≈52/59 mm）、OUTLINE 84.1→72.0、125/125 位号角度与器件对齐；
 - 布线：Freerouting 2.6.0（Java 25，`-mp 12 -mt 2 --router.optimizer.enabled=false`）→ 内嵌 SES 导入 → 重灌 4 铺铜 → 用自写离线 **A***（6 层 0.25 mm 栅格）分三步清掉 14 条间距 + 26 条 NC（13 个未布通网络），含通孔焊盘跨层 / EP 多边形 bbox / 定位孔障碍建模；
-- 验证：重开无头工程 DRC total 0；Protel2 网表 80 网逐脚 0 差异；EDA 原生导出 Gerber（含 6 层铜/钻孔）。
+- 验证：重开无头工程 DRC total 0；Protel2 网表 82 网 390 脚逐脚 0 差异；EDA 原生导出 Gerber（含 6 层铜/钻孔）。
 - 设计审计后的增量优化（R2/R3，均在 DRC 0 + 网表 0 差下完成并推送）：电源主干 209 段原位加宽（VSYS/BAT+/3V3/VUSB/VBUS 12~32 mil）；去耦电容移到对应引脚旁（U1.pin2 / U8.42-43 / U12 / U13）；L2 移到 U3 正下方、SW 线加粗；屏幕背面禁布（C9/C10/C11/C25 迁到屏框外顶条带，LED2_A 改道）；C30/Q3/R27/R28/R32 屏边微调。
 - 关键坑：EDA `Line` API 删不掉 OUTLINE 层旧线（改 epcb2 文本并备份）；POLYGON 焊盘 DRC 按 bbox 判；通孔焊盘跨层、定位孔半径要按实际 FILL 算；新走线会切断靠铺铜的 GND 连接（需补过孔落主平面）。
 
@@ -194,8 +194,8 @@ python tools/run_work.py \
 | 编号 | 案例 | 验证点 | 状态 |
 |---|---|---|---|
 | Case 1 | 原生 V69 → V6.15(13P)：换器件 + 布局/走线回填 + 网表/DRC | 网表 83 网一致、DRC total 0 | ✅ 已实测（2026-12-25） |
-| Case 2 | 同一板横卧重排（竖版→72×36.1，R9 终态：TF 开口朝外/SIM 右置/SW1 朝外/0 直角；天线座与模组留距、屏下清空、磁力计远离电感、45°八向 A* 重布）+ DRC 0 | 尺寸/旋转/位号角度正确，网表 80 网 382 脚 0 差，DRC total 0 | ✅ 已实测（2027-01-01 R9 终态） |
-| Case 3 | 一键网表比对 + DRC 报告 CLI（`tools/verify_revision.py`）：Protel2 逐脚比对 + 多种 DRC JSON 归一化 | Case 2 真网表 80 网/382 脚 0 差；注入缺陷（删 J5-2）能检出；Case 1/2 DRC 报告 total 0 | ✅ 已实测（2026-12-30） |
+| Case 2 | 同一板横卧重排（竖版→72×36.1，R10 终态：TF 开口朝外/SIM 右置/SW1 朝外/0 直角；天线座与模组留距、屏下清空、磁力计远离电感、LED4/C39 改 VSYS、4G_BOOT/RESET 经 Q7/Q8 MOS 桥接 IO40/IO42）+ DRC 0 | 尺寸/旋转/位号角度正确，网表 82 网 390 脚 0 差，DRC total 0 | ✅ 已实测（2027-01-01 R10 终态） |
+| Case 3 | 一键网表比对 + DRC 报告 CLI（`tools/verify_revision.py`）：Protel2 逐脚比对 + 多种 DRC JSON 归一化 | Case 2 真网表 82 网/390 脚 0 差；注入缺陷（删 J5-2）能检出；Case 1/2 DRC 报告 total 0 | ✅ 已实测（2026-12-30） |
 
 验证对象：在研 6 层 GNSS 追踪板（本仓库公开其设计快照；**尚未打样/上电实测**）。
 详见 [`cases/README.md`](cases/README.md)。Case 3 可离线一键自测：

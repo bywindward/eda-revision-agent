@@ -20,10 +20,10 @@
 
 | 项 | 改前（V69 原生 DRC0 基线） | 改后（本案例终态） |
 |---|---|---|
-| 尺寸（OUTLINE） | 36.1 × 80.3 mm（竖版） | **72.0 × 36.1 mm**（R9 终态横版；R7 起 TF 靠 Type-C、SIM 右置，板长再缩 2 mm） |
-| 器件 / 焊盘 | 128 件 / 529 焊盘 | **115 件 / 514 焊盘**（TP1~10 已在 R7 全部删除） |
-| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1325 段 / 259 孔 / 4 块**（R9 终态；全板无 90° 拐角） |
-| 网络 | 83 网 | **80 网**（Protel2 原理图↔PCB 逐脚 382 脚 0 差异） |
+| 尺寸（OUTLINE） | 36.1 × 80.3 mm（竖版） | **72.0 × 36.1 mm**（R10 终态横版；R7 起 TF 靠 Type-C、SIM 右置，板长再缩 2 mm） |
+| 器件 / 焊盘 | 128 件 / 529 焊盘 | **117 件 / 520 焊盘**（TP1~10 已删除；R10 新增 Q7/Q8 2N7002） |
+| 走线 / 过孔 / 铺铜 | 951 段 / 154 孔 / 4 块 | **1362 段 / 265 孔 / 4 块**（R10 终态；全板无 90° 拐角） |
+| 网络 | 83 网 | **82 网**（Protel2 原理图↔PCB 逐脚 390 脚 0 差异） |
 | DRC（重开复验） | total 0 | **total 0**（间距 0 / 未连接 0，规则「自定义配置1」0.1 mm） |
 
 > 中途态（横卧重排完成、T12 之前）：125 件/524 焊盘/≈1203 线/233 孔/80 网，但 OUTLINE 实测 84.10×36.10 mm、DRC 3、39/125 位号角度不一致、U1 朝内、TP 在按键下、U12/U13 贴近 L2 —— 即本次 T12 要解决的全部问题。
@@ -305,3 +305,25 @@ SW1 朝向结论（本轮早先）：rot 270（拨柄朝板内，与 EDA/3D 一�
 
 **终态复验（新会话）**：**115 件 / 514 焊盘 / 1325 线 / 259 孔 / 4 铺铜**；**DRC total 0**；Protel2 网表 **80 网 382 脚 0 差**（sch=pcb）；`render_exact_*.png` 与 3D `pcb_3d_{front,back}.png` 重出（3D 可见 J2 移出 U5 角、U8 与 J4 留缝、SW1 拨柄伸出底边、屏框内清空）。
 **遗留**：U13 距 L2 6.15 mm / U4 3.49 mm（若需更强抗扰可下一轮沿底边右移到 u≈26,v≈30：距 L2≈11 mm、距 U5≈10.9 mm，但距 U1 8.0 mm、距 Type-C 3.5 mm）；非 DRC 功能项同 §16。
+
+---
+
+## 18. 2027-01-01 · R10：LED4/C39 改 VSYS 供电 + 4G_BOOT/RESET 经 Q7/Q8 MOS 桥接 ESP32 IO40/IO42（72.0×36.1，117 件，DRC 0，网表 0 差）
+
+**用户要求**：解决"供电问题"（LED4 WS2812B 供电欠压）和"4G 问题"（4G_BOOT/RESET 未引到 ESP32 烧录桥）。
+
+**方案**：
+1. **WS2812B（LED4）与 C39 改由 VSYS 供电**：原理图 P2 上 LED4.4(VDD) 与 C39.1 从 3V3 改接 VSYS（删旧 3V3 短导线、改画 VSYS 网络导线）；PCB 上删掉原 3V3 链（10 段 + 1 个 via），用 A* 从 LED4.4 经 45° 折线接到右缘 VSYS 干线（新 via 1 个），C39.1 就近挂到 LED4.4。P2 的 C39 仍贴近 LED4 去耦。
+   - 依据：ML307C/WS2812B-2020 规格 VDD 3.5~5.3V，3V3 欠压；VSYS≈4.25V（USB-D1）或 3.0~4.2V（电池）；3.3V 推挽数据高电平 > 0.7×VDD(max 4.25)=2.98V ✓（**固件 IO41 需改推挽输出**，旧的"仅开漏"说法针对已删的 Q8，开漏将无法驱动）。
+2. **4G_BOOT/4G_RESET 电平隔离开漏桥**：新增 **Q7、Q8 = 2N7002（SOT-23，C8545）** 各一颗于 B 面右下角（Q8 66.75,12.75；Q7 64.25,14.75，rot90）；每颗 G→3V3（经 via 接 3V3 平面）、S→ESP32 GPIO、D→原 4G_BOOT/4G_RESET（保留 R45/R46 10k 上拉到 VSYS）。
+   - 连接：Q8.S→**IO42 (U1.35)** 网络 4G_BOOT_ESP，Q8.D→4G_BOOT（U8.82/R45.2）；Q7.S→**IO40 (U1.33)** 网络 4G_RST_ESP，Q7.D→4G_RESET（U8.15/R46.2）。
+   - 电平依据：ML307C RESET(p15)/BOOT_MODE(p82) 为 VBAT 域（手册：内部 10k 上拉至 VBAT，外部建议 10k 到 VBAT；高≈VBAT），ESP32 GPIO 不耐 4.2V，故用 NMOS 开漏桥（GPIO 高→Vgs=3.3V 导通→模块脚拉低；GPIO 低/高阻→关断由 R 上拉为高）。**逻辑反相**：IO40/IO42 输出 1 = 拉低（RESET 有效 / BOOT_MODE 低进入下载），输出 0 = 释放。
+3. **原理图/PCB 同步方法（新工具链经验）**：
+   - 原理图用 `eda.sch_SourcePrimitiveComponent.add({projectId,schematicName,pageName,libraryUuid,name,x,y,designator,rotation})` 加件、`eda.sch_PrimitiveWire.create(line, net, ...)` 加导线；网线 `net` 参数即网络名（无需另放 net flag）。
+   - `pcb_Document.importChanges({force:true})` 在本环境返回 true 但**不落任何改动**（空转）；改为 `eda.pcb_PrimitiveComponent.create(device, layer, x, y, rotation)` 放件 + `eda.pcb_PrimitiveComponent.modify(id,{designator, uniqueId, otherProperty:{...}})` 设位号/UniqueID/属性 + `eda.pcb_PrimitivePad.modify(id,{net:'...'})` 改焊盘网络。
+   - **DRC 的 Netlist Error / Import Changes 是元件级比对**（`compareNetList` rpc：按 Unique ID 对齐，比较 props 与 pin 的 net/class）。新增件必须把 **Unique ID** 和 **Channel ID**（如 `$2I177/$2I178`）设成与原理图一致，否则即使 Protel2 逐脚 0 差，DRC 仍报 Import Changes。补齐后报错消失。
+   - 2N7002 符号 pin 坐标（rot0，锚点 0,0）：pin1 G=(-20,0) 左、pin2 S=(10,-20) 下、pin3 D=(10,20) 上；放件时注意 EDA 画布 y 向下。
+4. **走线**：新网络全部用 r9_router 八向 45° A*；Q7 初放 (67.75,14.25) 与 Q8(66.75,12.75) 太近，Q8.1/Q7.2/Q8.3 焊盘互相碰到（DRC 4 条 Safe Spacing），把 Q7 移到 (64.25,14.75) 并删除/重布其 3 条连线后 DRC 归零。
+
+**终态复验（新会话）**：**117 件 / 520 焊盘 / 1362 线 / 265 孔 / 4 铺铜**；**DRC total 0**；Protel2 网表 **82 网 390 脚 0 差**（含 Q7/Q8 与 4G_RST_ESP/4G_BOOT_ESP；VSYS 含 LED4-4/C39-1）；exact90/near90=0；`render_exact_*` 与 3D 重出；GitHub Case2 §18、Case3 期望 117/520/1362/265/82网390脚 更新并 ALL PASS。
+**遗留**：U13-L2 6.15mm；非 DRC 功能项（WS2812 数据电平/GPIO3 下拉/LED 限流/背光电阻/D1→SS34/U9 VCCA 100nF）；固件需改 IO41 推挽、增加 IO40/IO42 控制逻辑；未打样。

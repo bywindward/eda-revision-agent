@@ -8029,6 +8029,174 @@ C0402_L1.0-W0.5-H0.5
 
 *
 ]
+[
+DESIGNATOR
+Q7
+FOOTPRINT
+SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR
+PARTTYPE
+2N7002_C8545
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):5Ω@10V;耗散功率(Pd):225mW;阈值电压(Vgs(th)):2.5V;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+2N7002_C8545
+PCB Layer
+Default
+Symbol
+2N7002
+Designator
+Q7
+Channel ID
+
+Group ID
+
+Reuse Block
+
+Description
+数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):5Ω@10V;耗散功率(Pd):225mW;阈值电压(Vgs(th)):2.5V;
+Name
+2N7002
+Vgs
+±20V
+Output Capacitance(Coss)
+25pF
+Type
+N沟道
+Configuration
+-
+Operating Temperature
+-
+Reverse Transfer Capacitance (Crss@Vds)
+5pF
+Input Capacitance(Ciss)
+50pF
+Gate Charge(Qg)
+-
+Gate Threshold Voltage (Vgs(th))
+2.5V
+Pd - Power Dissipation
+225mW
+RDS(on)
+5Ω@10V
+Current - Continuous Drain(Id)
+115mA
+Drain to Source Voltage
+60V
+Number
+1个N沟道
+3D Model Title
+SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95
+Supplier
+LCSC
+Datasheet
+https://item.szlcsc.com/datasheet/2N7002/9040.html
+JLCPCB Part Class
+Basic Part
+Supplier Footprint
+SOT-23
+Manufacturer Part
+2N7002
+Manufacturer
+CJ(江苏长电/长晶)
+Supplier Part
+C8545
+LCSC Part Name
+1个N沟道 耐压:60V 电流:115mA
+Unique ID
+gge133
+
+*
+]
+[
+DESIGNATOR
+Q8
+FOOTPRINT
+SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR
+PARTTYPE
+2N7002_C8545
+DESCRIPTION
+数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):5Ω@10V;耗散功率(Pd):225mW;阈值电压(Vgs(th)):2.5V;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+2N7002_C8545
+PCB Layer
+Default
+Symbol
+2N7002
+Designator
+Q8
+Channel ID
+
+Group ID
+
+Reuse Block
+
+Description
+数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):5Ω@10V;耗散功率(Pd):225mW;阈值电压(Vgs(th)):2.5V;
+Name
+2N7002
+Vgs
+±20V
+Output Capacitance(Coss)
+25pF
+Type
+N沟道
+Configuration
+-
+Operating Temperature
+-
+Reverse Transfer Capacitance (Crss@Vds)
+5pF
+Input Capacitance(Ciss)
+50pF
+Gate Charge(Qg)
+-
+Gate Threshold Voltage (Vgs(th))
+2.5V
+Pd - Power Dissipation
+225mW
+RDS(on)
+5Ω@10V
+Current - Continuous Drain(Id)
+115mA
+Drain to Source Voltage
+60V
+Number
+1个N沟道
+3D Model Title
+SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95
+Supplier
+LCSC
+Datasheet
+https://item.szlcsc.com/datasheet/2N7002/9040.html
+JLCPCB Part Class
+Basic Part
+Supplier Footprint
+SOT-23
+Manufacturer Part
+2N7002
+Manufacturer
+CJ(江苏长电/长晶)
+Supplier Part
+C8545
+LCSC Part Name
+1个N沟道 耐压:60V 电流:115mA
+Unique ID
+gge134
+
+*
+]
 (
 GND 
 U1-41 ESP32-S3-WROOM-1U-N16R8-GND Passive 
@@ -8275,9 +8443,9 @@ C36-1 CL05B104KO5NNNC-1 Passive
 C38-1 CL05B104KO5NNNC-1 Passive 
 R51-1 0402WGF4701TCE-1 Input   
 R52-1 0402WGF4701TCE-1 Input   
-LED4-4 WS2812B-2020-V6-VDD Passive 
 J5-4 SH-TF-01A-VDD Passive 
-C39-1 MC0402A104K160N5RH-1 Passive 
+Q7-1 2N7002_C8545-G Passive 
+Q8-1 2N7002_C8545-G Passive 
 )
 (
 4G_RX_MCU 
@@ -8353,9 +8521,19 @@ U11-3 HS096T01H13-SDA Passive
 J5-3 SH-TF-01A-CMD Passive 
 )
 (
+4G_RST_ESP 
+U1-33 ESP32-S3-WROOM-1U-N16R8-IO40 Passive 
+Q7-2 2N7002_C8545-S Passive 
+)
+(
 LED4_K 
 U1-34 ESP32-S3-WROOM-1U-N16R8-IO41 Passive 
 LED4-3 WS2812B-2020-V6-DI Passive 
+)
+(
+4G_BOOT_ESP 
+U1-35 ESP32-S3-WROOM-1U-N16R8-IO42 Passive 
+Q8-2 2N7002_C8545-S Passive 
 )
 (
 UART0_TX 
@@ -8399,6 +8577,8 @@ R45-1 0402WGF1002TCE-1 Input
 R46-1 0402WGF1002TCE-1 Input   
 C18-1 GRM31CR60J107ME39L-1 Passive 
 Q1-2 AO3401A-S Passive 
+LED4-4 WS2812B-2020-V6-VDD Passive 
+C39-1 MC0402A104K160N5RH-1 Passive 
 )
 (
 4G_ANT 
@@ -8409,6 +8589,7 @@ C24-1 CL10C101JB8NNNC-1 Input
 4G_BOOT 
 U8-82 ML307C-DC-CN-BOOT_MODE Passive 
 R45-2 0402WGF1002TCE-2 Input   
+Q8-3 2N7002_C8545-D Passive 
 )
 (
 NET_ST 
@@ -8419,6 +8600,7 @@ R36-1 0402WGF4701TCE-1 Input
 4G_RESET 
 U8-15 ML307C-DC-CN-RESET Passive 
 R46-2 0402WGF1002TCE-2 Input   
+Q7-3 2N7002_C8545-D Passive 
 )
 (
 4G_RXD_1V8 
