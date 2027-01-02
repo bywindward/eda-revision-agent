@@ -1,82 +1,57 @@
-# 走线体检报告 — r11_dump_q.json
+# 走线体检报告 — r12b_dump3.json
 
-comps=143 pads=581 lines=1887 vias=323
+comps=143 pads=581 lines=1946 vias=319
 
-## [A1] 高 · 异网走线穿过两焊盘之间（1）
-- C4    C0603              穿过=VSYS_SW        w=12mil 焊盘网=GND,3V3 x1
+## [A1] 高 · 异网走线穿过两焊盘之间（0）
 
-## [A2] 中 · 同网走线穿过两焊盘之间（1）
-- F1    F1206              穿过=VUSB           w=12mil 焊盘网=VBUS,VUSB x1
+## [A2] 中 · 同网走线穿过两焊盘之间（0）
 
-## [A1v] 中 · 过孔落在两焊盘咽喉区（1）
-- C18   C1206              穿过=3V3            w=0mil 焊盘网=GND,VSYS_SW x1
+## [A1v] 中 · 过孔落在两焊盘咽喉区（0）
 
 ## [A3] 高 · 同网两焊盘贴边/重叠(≤0.08mm，靠铜皮窄颈连通)（1）
 - LCD_BK_SW: Q3.3↔R27.2 gap=-0.038mm L2
 
-## [B1] 中 · 过孔落在焊盘内(无塞孔工艺易吸锡)（30）
-- C40.1 padNet=VSYS viaNet=VSYS (64.40,27.50) 同网=True
-- C41.2 padNet=GND viaNet=GND (14.15,10.00) 同网=True
+## [B1] 中 · 过孔落在焊盘内(无塞孔工艺易吸锡)（13）
 - C6.1 padNet=3V3 viaNet=3V3 (28.65,23.25) 同网=True
-- FB1.1 padNet=3V3_GNSS_IN viaNet=3V3_GNSS_IN (1.90,1.50) 同网=True
-- J1.B4A9 padNet=VBUS viaNet=VBUS (38.40,29.00) 同网=True
-- J3.C7 padNet=SIM_DATA viaNet=SIM_DATA (68.15,35.25) 同网=True
-- LED2.1 padNet=LED2_K viaNet=LED2_K (68.65,18.25) 同网=True
-- LED4.3 padNet=LED4_DIN viaNet=LED4_DIN (66.65,25.25) 同网=True
-- Q10.1 padNet=PWR_GATE viaNet=PWR_GATE (67.15,27.50) 同网=True
-- Q10.2 padNet=VSYS viaNet=VSYS (68.90,27.75) 同网=True
-- Q10.3 padNet=VSYS_SW viaNet=VSYS_SW (68.40,30.50) 同网=True
+- Q10.2 padNet=VSYS viaNet=VSYS (68.90,28.20) 同网=True
+- Q10.3 padNet=VSYS_SW viaNet=VSYS_SW (68.85,30.50) 同网=True
 - Q11.1 padNet=KEY_G viaNet=KEY_G (58.40,31.00) 同网=True
-- Q8.1 padNet=3V3 viaNet=3V3 (65.20,13.60) 同网=True
-- Q9.1 padNet=NPN_B viaNet=NPN_B (59.15,26.50) 同网=True
 - R51.1 padNet=3V3 viaNet=3V3 (7.40,10.75) 同网=True
-- R54.1 padNet=VSYS viaNet=VSYS (63.40,33.00) 同网=True
-- R57.2 padNet=GNSS_PWR_B viaNet=GNSS_PWR_B (2.40,15.00) 同网=True
-- R61.1 padNet=LED4_K viaNet=LED4_K (21.65,15.25) 同网=True
-- R61.2 padNet=LED4_DIN viaNet=LED4_DIN (21.65,14.50) 同网=True
 - SW5.2 padNet=GND viaNet=GND (66.05,29.32) 同网=True
-- U14.3 padNet=KEY viaNet=KEY (62.90,28.50) 同网=True
-- U14.5 padNet=VSYS viaNet=VSYS (62.15,30.75) 同网=True
 - U15.4 padNet=4G_LED_1V8 viaNet=4G_LED_1V8 (18.40,10.25) 同网=True
 - U15.6 padNet=VCCA_1V8 viaNet=VCCA_1V8 (17.90,14.25) 同网=True
 - U5.21 padNet=GNSS_RXD viaNet=GNSS_RXD (25.90,6.00) 同网=True
-- U8.29 padNet=4G_GPS_TX_1V8 viaNet=4G_GPS_TX_1V8 (66.15,9.75) 同网=True
 - U8.60 padNet=USB_MOD_DM viaNet=USB_MOD_DM (64.40,13.25) 同网=True
-- U8.61 padNet=USB_MOD_VBUS viaNet=USB_MOD_VBUS (63.90,12.00) 同网=True
+- U8.61 padNet=USB_MOD_VBUS viaNet=USB_MOD_VBUS (63.45,12.00) 同网=True
 - U8.76 padNet=4G_LED_1V8 viaNet=4G_LED_1V8 (55.65,8.75) 同网=True
-- U8.82 padNet=4G_BOOT viaNet=4G_BOOT (62.15,12.75) 同网=True
+- U8.82 padNet=4G_BOOT viaNet=4G_BOOT (62.15,12.30) 同网=True
 
 ## [C1] 高 · 大电流网线宽<20.0mil(含内层占比)（6）
 - BAT+: 25段 73.3mm 内层82% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
 - SW_L1: 12段 8.3mm 内层0% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
 - SW_L2: 6段 13.1mm 内层62% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
-- VSYS: 36段 54.8mm 内层0% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
-- VSYS_SW: 76段 137.3mm 内层60% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
-- VUSB: 26段 63.9mm 内层69% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
+- VSYS: 44段 58.7mm 内层0% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
+- VSYS_SW: 78段 141.4mm 内层58% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
+- VUSB: 25段 64.5mm 内层68% 宽10~30mil → 载流≈外0.88A/内0.44A(1oz,ΔT10℃)
 
 ## [C2] 中 · 电源过孔无走线连接(可能接铺铜/或断)（1）
-- 3V3: 39孔中 26 孔deg<=1 ['(19.95,21.37)', '(18.05,27.00)', '(8.10,12.60)', '(8.11,10.60)', '(56.72,10.58)', '(27.96,21.40)', '(43.72,28.41)', '(33.21,27.11)', '(23.40,28.39)', '(39.12,21.77)', '(6.28,8.41)', '(33.35,2.43)']
+- 3V3: 39孔中 27 孔deg<=1 ['(19.95,21.37)', '(18.05,27.00)', '(8.10,12.60)', '(8.11,10.60)', '(56.72,10.58)', '(27.96,21.40)', '(43.72,28.41)', '(33.21,27.11)', '(23.40,28.39)', '(39.12,21.77)', '(6.28,8.41)', '(33.35,2.43)']
 
-## [D1] 低 · 细线(<8mil)（5）
-- USB_MOD_DP: 40段 83.4mm
-- LED2_K: 31段 48.4mm
-- SIM_DATA: 20段 31.9mm
-- USB_DP: 2段 0.3mm
-- VCC_RF: 2段 0.3mm
+## [D1] 低 · 细线(<8mil)（0）
+- （无）
 
-## [E1] 中 · 射频网络打过孔/走内层（2）
-- 4G_ANT: 7.1mm 2孔 层[1, 15]
-- GNSS_ANT: 17.9mm 2孔 层[1, 17]
+## [E1] 中 · 射频网络打过孔/走内层（0）
+- （无）
 
 ## [F1] 低 · 悬空残桩端点（0）
 - （无）
 
 ## [G1] 信息 · 线长 Top10（10）
-- GND: 211.9mm vias=73 层[1, 2, 16, 17, 18]
-- USB_MOD_DP: 141.8mm vias=4 层[1, 2, 16, 17]
-- VSYS_SW: 137.3mm vias=8 层[1, 2, 15, 16, 17]
+- GND: 209.1mm vias=73 层[1, 2, 16, 17, 18]
+- USB_MOD_DP: 142.0mm vias=4 层[1, 2, 16, 17]
+- VSYS_SW: 141.4mm vias=8 层[1, 2, 15, 16, 17]
+- 3V3: 105.4mm vias=39 层[1, 2, 16, 17]
 - VCCA_1V8: 100.7mm vias=7 层[1, 2, 15, 16, 17]
-- 3V3: 98.0mm vias=39 层[1, 2, 16, 17]
 - BAT+: 73.3mm vias=3 层[1, 2, 15, 16]
 - 4G_GNSS_EN: 71.2mm vias=2 层[1, 2, 17]
 - 4G_RESET: 69.9mm vias=3 层[1, 2, 18]
@@ -114,7 +89,7 @@ comps=143 pads=581 lines=1887 vias=323
 - KEY_RD L2 len=1.14 偏3° (51.65,31.75)->(50.80,32.51)
 - GNSS_RXD L2 len=0.63 偏7° (21.40,9.89)->(21.90,9.50)
 - USB_MOD_VBUS L2 len=0.71 偏6° (8.60,8.20)->(9.15,7.75)
-- ...共44段
+- ...共53段
 
 ## [I1] 信息 · 单脚网 / 无走线网(非铺铜)（2）
 - 单脚: []
